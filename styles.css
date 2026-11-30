@@ -402,6 +402,108 @@ textarea.pp-input { resize: vertical; min-height: 120px; }
 /* ---------- Footer ---------- */
 .pp-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); padding: var(--space-8) 0; border-top: 1px solid var(--line); color: var(--ink-muted); }
 
+/* ---------- Arcade background (mirrors /links) ----------
+   Pixel starfield, neon stripe, scanlines and vignette, copied from the /links
+   "Arcade" theme so both pages read as one site. The star colours are the /links
+   neon palette on purpose. Light theme keeps a quieter version. */
+.arcade-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+.arcade-bg .stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: transparent;
+}
+.arcade-bg .stars::after {
+    content: "";
+    position: absolute;
+    top: -100vh;
+    left: 0;
+    width: inherit;
+    height: inherit;
+    box-shadow: inherit;
+}
+.arcade-bg .stars-1 {
+    width: 2px;
+    height: 2px;
+    animation: arcade-starfall 90s linear infinite, arcade-twinkle 2.2s steps(1) infinite;
+    box-shadow:
+        97.5vw 74.1vh #ffffff, 16.9vw 66.3vh #ffe600, 59.4vw 53.3vh #c4c4dd, 73.4vw 46.7vh #c4c4dd,
+        38.5vw 59.7vh #c4c4dd, 29.3vw 79.7vh #c4c4dd, 43.2vw 79.7vh #c4c4dd, 28.8vw 38.9vh #00e5ff,
+        27.2vw 0.7vh #ff2e88, 16.2vw 74.8vh #9a9ab8, 70.4vw 87.7vh #ff2e88, 91.4vw 96.3vh #c4c4dd,
+        74.3vw 40.5vh #9a9ab8, 85.9vw 1.3vh #39ff88, 52.3vw 39.3vh #ffffff, 75.8vw 93.4vh #ffffff,
+        75.2vw 74.2vh #ff2e88, 54.9vw 33.3vh #ffe600, 78.4vw 67.4vh #c4c4dd, 96.6vw 9.3vh #39ff88,
+        15.0vw 94.9vh #c4c4dd, 2.1vw 3.0vh #39ff88, 19.0vw 65.8vh #ffffff, 95.6vw 20.7vh #c4c4dd,
+        65.3vw 5.5vh #9a9ab8, 78.8vw 7.0vh #ffe600, 25.1vw 19.4vh #9a9ab8, 60.5vw 9.0vh #9a9ab8,
+        92.0vw 9.0vh #9a9ab8, 99.4vw 40.6vh #39ff88, 16.5vw 89.4vh #ff2e88, 85.0vw 84.5vh #00e5ff,
+        1.6vw 65.7vh #00e5ff, 60.8vw 75.6vh #c4c4dd, 90.0vw 69.2vh #ff2e88, 18.0vw 66.0vh #ffffff,
+        2.9vw 53.3vh #ffe600, 45.7vw 12.8vh #39ff88, 62.8vw 49.5vh #9a9ab8, 59.8vw 87.1vh #ff2e88,
+        37.3vw 1.8vh #ff2e88, 95.6vw 71.0vh #00e5ff, 61.2vw 93.6vh #ffe600, 57.5vw 18.4vh #9a9ab8,
+        92.5vw 49.5vh #ff2e88, 24.5vw 10.0vh #ffffff, 15.5vw 67.8vh #ffffff, 97.2vw 96.3vh #ff2e88,
+        14.8vw 60.2vh #ffffff, 95.7vw 70.4vh #ff2e88, 63.4vw 81.4vh #00e5ff, 91.4vw 42.8vh #ffe600,
+        82.2vw 98.6vh #ffe600, 37.0vw 23.3vh #39ff88, 92.3vw 55.8vh #c4c4dd, 15.6vw 26.8vh #c4c4dd,
+        17.3vw 1.3vh #c4c4dd, 10.5vw 6.7vh #00e5ff, 0.3vw 43.5vh #c4c4dd, 2.8vw 68.2vh #00e5ff;
+}
+.arcade-bg .stars-2 {
+    width: 3px;
+    height: 3px;
+    animation: arcade-starfall 55s linear infinite, arcade-twinkle 3.1s steps(1) infinite .6s;
+    box-shadow:
+        74.9vw 29.6vh #ffe600, 20.7vw 23.0vh #00e5ff, 91.5vw 81.5vh #ffe600, 63.2vw 51.9vh #c4c4dd,
+        87.7vw 70.3vh #c4c4dd, 49.0vw 70.9vh #ffffff, 21.6vw 6.5vh #c4c4dd, 83.4vw 55.2vh #9a9ab8,
+        92.3vw 19.8vh #c4c4dd, 29.2vw 25.4vh #ffffff, 60.9vw 47.1vh #9a9ab8, 15.1vw 57.6vh #9a9ab8,
+        67.5vw 88.4vh #9a9ab8, 72.1vw 89.9vh #39ff88, 63.5vw 66.8vh #c4c4dd, 70.2vw 17.7vh #ffe600,
+        53.0vw 82.6vh #ffe600, 58.0vw 37.7vh #ffffff, 10.3vw 17.8vh #ffe600, 57.3vw 30.7vh #39ff88,
+        79.9vw 70.4vh #ffe600, 67.0vw 44.9vh #ff2e88, 22.8vw 92.5vh #ff2e88, 47.1vw 51.1vh #9a9ab8,
+        38.1vw 78.5vh #c4c4dd, 28.5vw 79.7vh #ff2e88, 6.5vw 98.6vh #9a9ab8, 94.0vw 29.9vh #c4c4dd,
+        57.4vw 32.1vh #ff2e88, 61.9vw 7.9vh #c4c4dd;
+}
+@keyframes arcade-twinkle {
+    0%, 100% { opacity: 1; }
+    40% { opacity: .45; }
+    70% { opacity: .8; }
+}
+@keyframes arcade-starfall {
+    from { transform: translateY(0); }
+    to { transform: translateY(100vh); }
+}
+
+/* Neon stripe along the top */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    z-index: 10001;
+    pointer-events: none;
+    background: linear-gradient(90deg, #ffe600, #ff2e88, #00e5ff);
+}
+/* CRT scanlines and a soft vignette over the whole screen */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(to bottom, transparent 0, transparent 2px, rgba(0, 0, 0, .25) 3px, transparent 4px),
+        radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .5) 100%);
+}
+/* Light theme: the stars stay (fainter), the CRT overlay goes */
+[data-theme="light"] .arcade-bg { opacity: .55; }
+[data-theme="light"] body::after { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .arcade-bg .stars-1, .arcade-bg .stars-2 { animation: none; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1023px) {
     .pp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

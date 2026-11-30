@@ -52,6 +52,11 @@ Opening `index.html` directly also works.
 - An inline script in `<head>` applies `localStorage.theme` before first paint
 - Every `[data-theme-toggle]` button switches theme and shows the theme it switches to
 
+**4. Arcade background (shared with /links)**
+- The same pixel starfield as `/links` (`.arcade-bg` with `.stars-1` / `.stars-2` in index.html), the neon stripe along the top (`body::before`) and the CRT scanlines + vignette (`body::after`), all in the "Arcade background" block of styles.css
+- The star positions and neon colours are copied from `links/index.html`; if one changes, change both
+- Light theme: fainter stars, no CRT overlay. `prefers-reduced-motion` stops the stars
+
 ## Common Modifications
 
 ### Adding a New Project
@@ -72,7 +77,7 @@ Opening `index.html` directly also works.
 ## Important Implementation Notes
 
 **Styles**
-- Use the tokens (`var(--accent)`, `var(--space-6)`, …) — never raw hex values in components
+- Use the tokens (`var(--accent)`, `var(--space-6)`, …) — never raw hex values in components (the arcade background's neon star colours are the one deliberate exception)
 - Text styles are classes: `.display .title .heading .lead .body .small .label .meta .wordmark`; put one beside a `pp-` layout class
 - `accent` is the only action colour; `marker` (yellow) is for award badges only
 - Fonts: IBM Plex Sans and Plex Mono, Press Start 2P for the wordmark only (Google Fonts)

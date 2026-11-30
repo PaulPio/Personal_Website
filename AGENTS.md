@@ -26,7 +26,8 @@ There is no build, lint, or automated test pipeline configured in this repo.
   - `#lang-selector`, `[data-lang]`, `[data-theme-toggle]`, `#menu-button` / `#mobile-menu`, `#contact-form` / `#form-status`
 
 ### 2) Styles in `styles.css`
-- Tokens first (dark default, `[data-theme="light"]` alternate), then type-style classes, then `pp-` components, then breakpoints (1023 / 860 / 639 / 359px).
+- Tokens first (dark default, `[data-theme="light"]` alternate), then type-style classes, then `pp-` components, then the arcade background, then breakpoints (1023 / 860 / 639 / 359px).
+- Arcade background: the `/links` pixel starfield (`.arcade-bg`), neon top stripe (`body::before`) and CRT scanlines + vignette (`body::after`). Star positions and colours are copied from `links/index.html`; keep the two in sync. Light theme shows fainter stars and no CRT overlay.
 - Use tokens, never raw colours, in new rules.
 
 ### 3) Behavior and data in `script.js`
