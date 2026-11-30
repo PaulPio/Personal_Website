@@ -1,736 +1,879 @@
+// Paul Piotrowski — portfolio ("Arcade Lite" redesign).
+// Data (projects, translations) first, then behaviour. No build step.
+
+// Project categories, in the order the tabs show them.
+const CATEGORIES = ['hackathon', 'personal', 'community', 'class'];
+
+// Each project:
+//   id, category ("hackathon" | "personal" | "community" | "class"), year,
+//   event?    where it was built (string, or { en, es, pt })
+//   award?    placement shown in the yellow badge, { en, es, pt }; prize? the track or prize, { en, es, pt }
+//   image?    16:9 screenshot in assets/thumbs/ (omit for the dot-grid blank state)
+//   title, summary (one sentence, <= 120 chars), description (long version, kept for a details view): { en, es, pt }
+//   tags      the first three are shown
+//   links     [{ kind: "demo" | "code" | "devpost" | "pr" | "repo", url }]
+// Within a category: placed projects first, then newest.
 const projects = [
     {
-        id: "sortarm",
-        featured: true,
-        accent: "green",
+        id: "resume-fit",
+        category: "hackathon",
         year: "2026",
+        event: "305 SummerCodex",
+        award: {
+            en: "1st place",
+            es: "1.er lugar",
+            pt: "1º lugar"
+        },
+        prize: {
+            en: "Opportunity & Access track, solo",
+            es: "Track Opportunity & Access, en solitario",
+            pt: "Trilha Opportunity & Access, solo"
+        },
+        image: "assets/thumbs/resume-fit.png",
+        title: {
+            en: "ResumeFit",
+            es: "ResumeFit",
+            pt: "ResumeFit"
+        },
+        summary: {
+            en: "Resume health check that ranks you against hundreds of real SWE internships, then tailors your resume to one.",
+            es: "Revisión de CV con IA que te compara con cientos de pasantías SWE reales y adapta tu CV a la que elijas.",
+            pt: "Check-up de currículo com IA que te compara com centenas de estágios SWE reais e adapta seu currículo à vaga escolhida."
+        },
+        description: {
+            en: "1st place (solo) at 305 SummerCodex — Opportunity & Access track. AI resume health check + ranked matching against hundreds of real SWE internships + listing-specific tailoring with Gemma via OpenRouter. Upload a PDF, get evidence-backed fit scores, and download a tailored resume.",
+            es: "1er lugar (solo) en 305 SummerCodex — track Opportunity & Access. Chequeo de salud del CV con IA + ranking contra cientos de pasantías SWE reales + adaptación a ofertas con Gemma vía OpenRouter. Sube un PDF, obtén scores con evidencia y descarga un CV adaptado.",
+            pt: "1º lugar (solo) no 305 SummerCodex — trilha Opportunity & Access. Check de saúde do currículo com IA + ranking contra centenas de estágios SWE reais + adaptação a vagas com Gemma via OpenRouter. Envie um PDF, receba scores com evidência e baixe um currículo sob medida."
+        },
+        tags: ["Next.js", "TypeScript", "Gemma", "OpenRouter", "Tailwind"],
+        links: [
+            { kind: "demo", url: "https://resume-fit-project.vercel.app" },
+            { kind: "code", url: "https://github.com/PaulPio/ResumeFit" }
+        ]
+    },
+    {
+        id: "utilities",
+        category: "hackathon",
+        year: "2026",
+        event: "ShellHacks",
+        award: {
+            en: "2nd place",
+            es: "2.º lugar",
+            pt: "2º lugar"
+        },
+        prize: {
+            en: "Gridlock Challenge",
+            es: "Gridlock Challenge",
+            pt: "Gridlock Challenge"
+        },
+        image: "assets/thumbs/utilities.png",
+        title: {
+            en: "UtiliTies",
+            es: "UtiliTies",
+            pt: "UtiliTies"
+        },
+        summary: {
+            en: "Maps 250+ utility projects across the region and runs a multi-agent Gemini pipeline to spot cost-saving cooperation.",
+            es: "Mapea 250+ proyectos de servicios públicos en la región y usa un pipeline multiagente con Gemini para detectar ahorros por cooperación.",
+            pt: "Mapeia 250+ projetos de utilidades na região e usa um pipeline multiagente com Gemini para encontrar economias por cooperação."
+        },
+        description: {
+            en: "2nd place in the Gridlock Challenge at ShellHacks 2026 — Florida's largest hackathon, 1,400+ attendees. Maps 250+ real utility projects across the region and runs a multi-agent Gemini + Jev pipeline that surfaces cost-saving and cooperation opportunities between utilities.",
+            es: "2do lugar en el Gridlock Challenge de ShellHacks 2026 — el hackathon más grande de Florida, con 1,400+ asistentes. Mapea 250+ proyectos reales de servicios públicos y corre un pipeline multiagente con Gemini y Jev que detecta oportunidades de ahorro y cooperación entre empresas.",
+            pt: "2º lugar no Gridlock Challenge do ShellHacks 2026 — o maior hackathon da Flórida, com 1.400+ participantes. Mapeia 250+ projetos reais de utilidades e roda um pipeline multiagente com Gemini e Jev que identifica oportunidades de economia e cooperação entre concessionárias."
+        },
+        tags: ["Python", "FastAPI", "Gemini", "Jev", "Next.js", "PostgreSQL", "MapLibre"],
+        links: [
+            { kind: "code", url: "https://github.com/AlexWS12/shellhacks26" }
+        ]
+    },
+    {
+        id: "sortarm",
+        category: "hackathon",
+        year: "2026",
+        event: "SharkByte",
+        award: {
+            en: "MLH winner",
+            es: "Ganador MLH",
+            pt: "Vencedor MLH"
+        },
+        prize: {
+            en: "Best Use of Tiger Data",
+            es: "Best Use of Tiger Data",
+            pt: "Best Use of Tiger Data"
+        },
         title: {
             en: "SortArm",
             es: "SortArm",
             pt: "SortArm"
         },
-        description: {
-            en: "🏆 Winner of MLH Best Use of Tiger Data at SharkByte 2026. Built with a 4-person team: a 3D-printed SO-101 robot arm that sorts waste with Gemini vision and logs every sort to Tiger Data (PostgreSQL). I wrote the arm controller's HOME, SORT and STOP commands — with a race-proof STOP and a gripper that holds carried items — and opened it to the public through Tailscale Funnel, so anyone can watch the arm and press STOP from a link.",
-            es: "🏆 Ganador de MLH Best Use of Tiger Data en SharkByte 2026. Hecho en un equipo de 4: un brazo robótico SO-101 impreso en 3D que clasifica residuos con la visión de Gemini y registra cada clasificación en Tiger Data (PostgreSQL). Escribí los comandos HOME, SORT y STOP del controlador del brazo — con un STOP a prueba de condiciones de carrera y una pinza que sostiene lo que carga — y lo abrí al público con Tailscale Funnel, para que cualquiera vea el brazo y presione STOP desde un link.",
-            pt: "🏆 Vencedor do MLH Best Use of Tiger Data no SharkByte 2026. Feito em uma equipe de 4: um braço robótico SO-101 impresso em 3D que separa resíduos com a visão do Gemini e registra cada separação no Tiger Data (PostgreSQL). Escrevi os comandos HOME, SORT e STOP do controlador do braço — com um STOP à prova de condições de corrida e uma garra que segura o que carrega — e o abri ao público com o Tailscale Funnel, para que qualquer pessoa veja o braço e aperte STOP a partir de um link."
+        summary: {
+            en: "3D-printed robot arm that sorts waste with Gemini vision. I wrote its controller, including a race-proof STOP.",
+            es: "Brazo robótico impreso en 3D que clasifica residuos con la visión de Gemini. Escribí su controlador, con un STOP a prueba de carreras.",
+            pt: "Braço robótico impresso em 3D que separa resíduos com a visão do Gemini. Escrevi seu controlador, com um STOP à prova de corridas."
         },
-        category: "personal",
+        description: {
+            en: "Winner of MLH Best Use of Tiger Data at SharkByte 2026. Built with a 4-person team: a 3D-printed SO-101 robot arm that sorts waste with Gemini vision and logs every sort to Tiger Data (PostgreSQL). I wrote the arm controller's HOME, SORT and STOP commands — with a race-proof STOP and a gripper that holds carried items — and opened it to the public through Tailscale Funnel, so anyone can watch the arm and press STOP from a link.",
+            es: "Ganador de MLH Best Use of Tiger Data en SharkByte 2026. Hecho en un equipo de 4: un brazo robótico SO-101 impreso en 3D que clasifica residuos con la visión de Gemini y registra cada clasificación en Tiger Data (PostgreSQL). Escribí los comandos HOME, SORT y STOP del controlador del brazo — con un STOP a prueba de condiciones de carrera y una pinza que sostiene lo que carga — y lo abrí al público con Tailscale Funnel, para que cualquiera vea el brazo y presione STOP desde un link.",
+            pt: "Vencedor do MLH Best Use of Tiger Data no SharkByte 2026. Feito em uma equipe de 4: um braço robótico SO-101 impresso em 3D que separa resíduos com a visão do Gemini e registra cada separação no Tiger Data (PostgreSQL). Escrevi os comandos HOME, SORT e STOP do controlador do braço — com um STOP à prova de condições de corrida e uma garra que segura o que carrega — e o abri ao público com o Tailscale Funnel, para que qualquer pessoa veja o braço e aperte STOP a partir de um link."
+        },
         tags: ["Python", "LeRobot", "SO-101", "Gemini", "Tiger Data", "Tailscale", "Auth0"],
         links: [
-            { text: "Devpost", url: "https://devpost.com/software/sortarm", kind: "demo" },
-            { text: "View Code", url: "https://github.com/abhiwasabi/SortArm", kind: "code" }
+            { kind: "devpost", url: "https://devpost.com/software/sortarm" },
+            { kind: "code", url: "https://github.com/abhiwasabi/SortArm" }
         ]
     },
     {
         id: "handoff",
-        featured: true,
-        image: "assets/thumbs/handoff.png",
+        category: "hackathon",
         year: "2026",
+        event: "KnightHacks IX",
+        image: "assets/thumbs/handoff.png",
         title: {
             en: "Handoff",
             es: "Handoff",
             pt: "Handoff"
+        },
+        summary: {
+            en: "Control studio for a six-servo robotic glove. I built the chat, voice and Gemini Live features.",
+            es: "Estudio de control para un guante robótico de seis servos. Construí las funciones de chat, voz y Gemini Live.",
+            pt: "Estúdio de controle para uma luva robótica de seis servos. Construí as funções de chat, voz e Gemini Live."
         },
         description: {
             en: "Built for KnightHacks IX (UCF) with a 4-person team — a control studio for a six-servo robotic smart glove. I built the AI features: a chat + voice assistant that turns requests like “make a peace sign” into confirm-before-move gestures, and Gemini Live real-time voice + camera sessions that mirror your hand. Deployed the FastAPI backend on Railway and the React frontend on Vercel.",
             es: "Desarrollado para KnightHacks IX (UCF) en un equipo de 4 — un estudio de control para un guante robótico inteligente de seis servos. Construí las funciones de IA: un asistente de chat + voz que convierte pedidos como “haz el signo de paz” en gestos que se confirman antes de moverse, y sesiones en tiempo real con Gemini Live (voz + cámara) que imitan tu mano. Desplegué el backend FastAPI en Railway y el frontend React en Vercel.",
             pt: "Desenvolvido para o KnightHacks IX (UCF) em uma equipe de 4 — um estúdio de controle para uma luva robótica inteligente de seis servos. Construí as funções de IA: um assistente de chat + voz que transforma pedidos como “faça o sinal de paz” em gestos confirmados antes de mover, e sessões em tempo real com Gemini Live (voz + câmera) que imitam sua mão. Fiz o deploy do backend FastAPI no Railway e do frontend React no Vercel."
         },
-        category: "personal",
         tags: ["Python", "FastAPI", "React", "TypeScript", "Gemini Live", "Railway", "Vercel"],
         links: [
-            { text: "Live Demo", url: "https://givemeahand.fit", kind: "demo" },
-            { text: "View Code", url: "https://github.com/yusufdirdis/handoff---SmartGlove", kind: "code" }
-        ]
-    },
-    {
-        id: "utilities",
-        featured: true,
-        image: "assets/thumbs/utilities.png",
-        year: "2026",
-        title: {
-            en: "UtiliTies",
-            es: "UtiliTies",
-            pt: "UtiliTies"
-        },
-        description: {
-            en: "🏆 2nd place in the Gridlock Challenge at ShellHacks 2026 — Florida's largest hackathon, 1,400+ attendees. Maps 250+ real utility projects across the region and runs a multi-agent Gemini + Jev pipeline that surfaces cost-saving and cooperation opportunities between utilities.",
-            es: "🏆 2do lugar en el Gridlock Challenge de ShellHacks 2026 — el hackathon más grande de Florida, con 1,400+ asistentes. Mapea 250+ proyectos reales de servicios públicos y corre un pipeline multiagente con Gemini y Jev que detecta oportunidades de ahorro y cooperación entre empresas.",
-            pt: "🏆 2º lugar no Gridlock Challenge do ShellHacks 2026 — o maior hackathon da Flórida, com 1.400+ participantes. Mapeia 250+ projetos reais de utilidades e roda um pipeline multiagente com Gemini e Jev que identifica oportunidades de economia e cooperação entre concessionárias."
-        },
-        category: "personal",
-        tags: ["Python", "FastAPI", "Gemini", "Jev", "Next.js", "PostgreSQL", "MapLibre"],
-        links: [
-            { text: "View Code", url: "https://github.com/AlexWS12/shellhacks26", kind: "code" }
-        ]
-    },
-    {
-        id: "prof-summarizer",
-        featured: true,
-        image: "assets/thumbs/prof-summarizer.png",
-        year: "2026",
-        title: {
-            en: "ProfSummarizer",
-            es: "ProfSummarizer",
-            pt: "ProfSummarizer"
-        },
-        description: {
-            en: "AI lecture tool used by 5 FIU students processing 50+ lectures weekly — raised average test scores 20%. Turns recordings into Cornell Notes, flashcards, and quizzes. Serverless Supabase Edge Functions for transcription, summarization, and chat — secured with Google OAuth and PostgreSQL.",
-            es: "Herramienta de IA para clases usada por 5 estudiantes de FIU con 50+ clases semanales — subió 20% el promedio en exámenes. Convierte grabaciones en notas Cornell, flashcards y quizzes. Backend serverless en Supabase Edge Functions con OAuth de Google y PostgreSQL.",
-            pt: "Ferramenta de IA para aulas usada por 5 alunos da FIU com 50+ aulas semanais — aumentou em 20% a média nas provas. Transforma gravações em notas Cornell, flashcards e quizzes. Backend serverless com Supabase Edge Functions, OAuth Google e PostgreSQL."
-        },
-        category: "personal",
-        tags: ["TypeScript", "React 19", "Supabase", "Gemini", "Vercel"],
-        links: [
-            { text: "Live Demo", url: "https://prof-summarizer.vercel.app/", kind: "demo" },
-            { text: "View Code", url: "https://github.com/PaulPio/Prof-Summarizer", kind: "code" }
-        ]
-    },
-    {
-        id: "resume-fit",
-        featured: true,
-        image: "assets/thumbs/resume-fit.png",
-        year: "2026",
-        title: {
-            en: "ResumeFit",
-            es: "ResumeFit",
-            pt: "ResumeFit"
-        },
-        description: {
-            en: "🏆 1st place (solo) at 305 SummerCodex — Opportunity & Access track. AI resume health check + ranked matching against hundreds of real SWE internships + listing-specific tailoring with Gemma via OpenRouter. Upload a PDF, get evidence-backed fit scores, and download a tailored resume.",
-            es: "🏆 1er lugar (solo) en 305 SummerCodex — track Opportunity & Access. Chequeo de salud del CV con IA + ranking contra cientos de pasantías SWE reales + adaptación a ofertas con Gemma vía OpenRouter. Sube un PDF, obtén scores con evidencia y descarga un CV adaptado.",
-            pt: "🏆 1º lugar (solo) no 305 SummerCodex — trilha Opportunity & Access. Check de saúde do currículo com IA + ranking contra centenas de estágios SWE reais + adaptação a vagas com Gemma via OpenRouter. Envie um PDF, receba scores com evidência e baixe um currículo sob medida."
-        },
-        category: "personal",
-        tags: ["Next.js", "TypeScript", "Gemma", "OpenRouter", "Tailwind"],
-        links: [
-            { text: "Live Demo", url: "https://resume-fit-project.vercel.app", kind: "demo" },
-            { text: "View Code", url: "https://github.com/PaulPio/ResumeFit", kind: "code" }
-        ]
-    },
-    {
-        id: "plate-spotter",
-        featured: true,
-        image: "assets/thumbs/plate-spotter.png",
-        year: "2026",
-        title: {
-            en: "PlateSpotter AI",
-            es: "PlateSpotter IA",
-            pt: "PlateSpotter IA"
-        },
-        description: {
-            en: "Production PWA for auto shops to log license plates with Gemini Vision scanning, Flash Lite text formatting, and Google Sheets sync — cutting repair-order logging time by ~80% across two offices.",
-            es: "PWA en producción para talleres: escaneo de placas con Gemini Vision, formato con Flash Lite y sync a Google Sheets — reduce ~80% el tiempo de registro de órdenes.",
-            pt: "PWA em produção para oficinas: leitura de placas com Gemini Vision, formatação com Flash Lite e sync com Google Sheets — corta ~80% o tempo de registro de ordens."
-        },
-        category: "personal",
-        tags: ["React 19", "TypeScript", "Gemini Vision", "PWA", "Tailwind CSS"],
-        links: [
-            { text: "Live Demo", url: "https://plate-spotter.vercel.app", kind: "demo" },
-            { text: "View Code", url: "https://github.com/PaulPio/plate-spotter", kind: "code" }
+            { kind: "demo", url: "https://givemeahand.fit" },
+            { kind: "code", url: "https://github.com/yusufdirdis/handoff---SmartGlove" }
         ]
     },
     {
         id: "freefall",
-        featured: true,
-        image: "assets/thumbs/freefall.png",
+        category: "hackathon",
         year: "2026",
+        event: {
+            en: "Sunjam game jam",
+            es: "Game jam Sunjam",
+            pt: "Game jam Sunjam"
+        },
+        image: "assets/thumbs/freefall.png",
         title: {
             en: "FreeFall",
             es: "FreeFall",
             pt: "FreeFall"
+        },
+        summary: {
+            en: "Endless falling game: the desktop hosts, and your phone's tilt steers it over WebRTC.",
+            es: "Juego de caída infinita: la computadora es el host y la inclinación de tu teléfono lo controla por WebRTC.",
+            pt: "Jogo de queda infinita: o computador é o host e a inclinação do seu celular controla tudo via WebRTC."
         },
         description: {
             en: "Geometry Dash–styled endless falling game for Sunjam. Desktop host + phone tilt controller over QR/WebRTC (PeerJS), synthesized WebAudio, depth and gem scoring — you only fall faster.",
             es: "Juego endless de caída estilo Geometry Dash para Sunjam. Host en desktop + control por inclinación del teléfono vía QR/WebRTC (PeerJS), audio sintetizado y puntuación por profundidad.",
             pt: "Jogo endless de queda estilo Geometry Dash para o Sunjam. Host no desktop + controle por inclinação do celular via QR/WebRTC (PeerJS), áudio sintetizado e pontuação por profundidade."
         },
-        category: "personal",
         tags: ["Phaser", "PeerJS", "WebRTC", "WebAudio", "Vite"],
         links: [
-            { text: "Live Demo", url: "https://frefall.vercel.app", kind: "demo" },
-            { text: "View Code", url: "https://github.com/PaulPio/Frefall", kind: "code" }
-        ]
-    },
-    {
-        id: "iot-lab",
-        featured: true,
-        image: "assets/thumbs/iot.png",
-        year: "2026",
-        title: {
-            en: "ESP32 & Raspberry Pi IoT Lab",
-            es: "Lab IoT ESP32 y Raspberry Pi",
-            pt: "Lab IoT ESP32 e Raspberry Pi"
-        },
-        description: {
-            en: "Personal IoT lab: ESP32 Wi-Fi web servers for LED control and DHT11 temp/humidity, plus a Raspberry Pi Flask dashboard with SQLite history, charts, and remote access via Tailscale.",
-            es: "Lab IoT personal: servidores Wi-Fi en ESP32 para LED y DHT11, más un dashboard Flask en Raspberry Pi con historial SQLite, gráficos y acceso remoto vía Tailscale.",
-            pt: "Lab IoT pessoal: servidores Wi-Fi no ESP32 para LED e DHT11, mais um dashboard Flask no Raspberry Pi com histórico SQLite, gráficos e acesso remoto via Tailscale."
-        },
-        category: "personal",
-        tags: ["ESP32", "Raspberry Pi", "DHT11", "Flask", "SQLite"],
-        links: [
-            { text: "View Code", url: "https://github.com/PaulPio/IOT", kind: "code" }
-        ]
-    },
-    {
-        id: "nous-core",
-        featured: true,
-        image: "assets/thumbs/nous-core.png",
-        year: "2026",
-        title: {
-            en: "OpenRouter Provider (nous-core)",
-            es: "Provider OpenRouter (nous-core)",
-            pt: "Provider OpenRouter (nous-core)"
-        },
-        description: {
-            en: "Open-source contribution to nous-core: certified OpenRouter provider leaf with shared ChatCompletions architecture and model discovery. Passed multi-round maintainer review on auth fallback safety and API key validation.",
-            es: "Contribución open source a nous-core: provider certificado de OpenRouter con arquitectura ChatCompletions compartida y descubrimiento de modelos. Superó varias rondas de review de mantenedores.",
-            pt: "Contribuição open source ao nous-core: provider certificado da OpenRouter com arquitetura ChatCompletions compartilhada e descoberta de modelos. Passou por várias rodadas de review dos maintainers."
-        },
-        category: "personal",
-        tags: ["TypeScript", "Node.js", "OpenRouter", "REST APIs", "LLM Infra"],
-        links: [
-            { text: "Pull Request", url: "https://github.com/orthogonalhq/nous-core/pull/410", kind: "demo" },
-            { text: "View Repo", url: "https://github.com/orthogonalhq/nous-core", kind: "code" }
-        ]
-    },
-    {
-        id: "refocus",
-        featured: true,
-        image: "assets/thumbs/refocus.png",
-        year: "2026",
-        title: {
-            en: "ReFocus",
-            es: "ReFocus",
-            pt: "ReFocus"
-        },
-        description: {
-            en: "AI-powered desktop productivity coach. On the Intelligence Team for INIT FIU Build — computer vision models that analyze engagement locally in real time for a privacy-first focus coach.",
-            es: "Coach de productividad de escritorio con IA. En el equipo de Inteligencia de INIT FIU Build — visión por computadora local en tiempo real, privacy-first.",
-            pt: "Coach de produtividade desktop com IA. No time de Inteligência do INIT FIU Build — visão computacional local em tempo real, privacy-first."
-        },
-        category: "personal",
-        tags: ["Python", "OpenCV", "MediaPipe", "NumPy"],
-        links: [
-            { text: "View Code", url: "https://github.com/AlexWS12/ReFocus", kind: "code" }
-        ]
-    },
-    {
-        id: "gradtrack",
-        featured: true,
-        image: "assets/thumbs/gradtrack.png",
-        year: "2025",
-        title: {
-            en: "GradTrack AI Agent",
-            es: "Agente de IA GradTrack",
-            pt: "Agente de IA GradTrack"
-        },
-        description: {
-            en: "AI-powered web app to help students explore, plan, and visualize academic pathways and transfer options using real course and university data.",
-            es: "Aplicación web impulsada por IA para ayudar a los estudiantes a explorar, planificar y visualizar rutas académicas y opciones de transferencia.",
-            pt: "Aplicação web baseada em IA para ajudar estudantes a explorar, planejar e visualizar caminhos acadêmicos e opções de transferência."
-        },
-        category: "personal",
-        tags: ["TypeScript", "React", "Gemini API", "Tailwind CSS"],
-        links: [
-            { text: "Live Demo", url: "https://mdcgradtrack.netlify.app/", kind: "demo" },
-            { text: "View Code", url: "https://github.com/PaulPio/GradTrack/tree/AIAgent", kind: "code" }
+            { kind: "demo", url: "https://frefall.vercel.app" },
+            { kind: "code", url: "https://github.com/PaulPio/Frefall" }
         ]
     },
     {
         id: "senior-helper",
-        featured: true,
-        image: "assets/thumbs/senior-helper.png",
+        category: "hackathon",
         year: "2025",
+        event: {
+            en: "36-hour hackathon",
+            es: "Hackathon de 36 horas",
+            pt: "Hackathon de 36 horas"
+        },
+        image: "assets/thumbs/senior-helper.png",
         title: {
             en: "Senior Helper",
             es: "Senior Helper",
             pt: "Senior Helper"
+        },
+        summary: {
+            en: "Led a team of 3 to build a conversational AI agent for seniors, with emergency alerts, in 36 hours.",
+            es: "Lideré un equipo de 3 para crear en 36 horas un agente de IA conversacional para personas mayores, con alertas de emergencia.",
+            pt: "Liderei uma equipe de 3 para criar em 36 horas um agente de IA conversacional para idosos, com alertas de emergência."
         },
         description: {
             en: "Led a 3-person team in a 36-hour hackathon to build a full-stack conversational AI agent for seniors, featuring emergency alerts and live data.",
             es: "Dirigió un equipo de 3 personas en un hackathon de 36 horas para construir un agente de IA conversacional full-stack para personas mayores.",
             pt: "Liderou uma equipe de 3 pessoas em um hackathon de 36 horas para construir um agente de IA conversacional full-stack para idosos."
         },
-        category: "personal",
         tags: ["Python", "Gemini", "Flask", "JavaScript"],
         links: [
-            { text: "Live Demo", url: "https://seniorhelper.netlify.app/", kind: "demo" },
-            { text: "View Code", url: "https://github.com/PaulPio/SeniorHelper", kind: "code" }
+            { kind: "demo", url: "https://seniorhelper.netlify.app/" },
+            { kind: "code", url: "https://github.com/PaulPio/SeniorHelper" }
+        ]
+    },
+    {
+        id: "prof-summarizer",
+        category: "personal",
+        year: "2026",
+        image: "assets/thumbs/prof-summarizer.png",
+        title: {
+            en: "ProfSummarizer",
+            es: "ProfSummarizer",
+            pt: "ProfSummarizer"
+        },
+        summary: {
+            en: "Turns lecture recordings into Cornell notes, flashcards and quizzes. Used by 5 FIU students; test scores up 20%.",
+            es: "Convierte grabaciones de clase en notas Cornell, flashcards y quizzes. La usan 5 estudiantes de FIU; notas 20% más altas.",
+            pt: "Transforma gravações de aula em notas Cornell, flashcards e quizzes. Usada por 5 alunos da FIU; notas 20% maiores."
+        },
+        description: {
+            en: "AI lecture tool used by 5 FIU students processing 50+ lectures weekly — raised average test scores 20%. Turns recordings into Cornell Notes, flashcards, and quizzes. Serverless Supabase Edge Functions for transcription, summarization, and chat — secured with Google OAuth and PostgreSQL.",
+            es: "Herramienta de IA para clases usada por 5 estudiantes de FIU con 50+ clases semanales — subió 20% el promedio en exámenes. Convierte grabaciones en notas Cornell, flashcards y quizzes. Backend serverless en Supabase Edge Functions con OAuth de Google y PostgreSQL.",
+            pt: "Ferramenta de IA para aulas usada por 5 alunos da FIU com 50+ aulas semanais — aumentou em 20% a média nas provas. Transforma gravações em notas Cornell, flashcards e quizzes. Backend serverless com Supabase Edge Functions, OAuth Google e PostgreSQL."
+        },
+        tags: ["TypeScript", "React 19", "Supabase", "Gemini", "Vercel"],
+        links: [
+            { kind: "demo", url: "https://prof-summarizer.vercel.app/" },
+            { kind: "code", url: "https://github.com/PaulPio/Prof-Summarizer" }
+        ]
+    },
+    {
+        id: "plate-spotter",
+        category: "personal",
+        year: "2026",
+        image: "assets/thumbs/plate-spotter.png",
+        title: {
+            en: "PlateSpotter AI",
+            es: "PlateSpotter IA",
+            pt: "PlateSpotter IA"
+        },
+        summary: {
+            en: "Production PWA that scans license plates with Gemini Vision and syncs to Google Sheets: ~80% faster logging.",
+            es: "PWA en producción que escanea placas con Gemini Vision y sincroniza con Google Sheets: registro ~80% más rápido.",
+            pt: "PWA em produção que lê placas com Gemini Vision e sincroniza com o Google Sheets: registro ~80% mais rápido."
+        },
+        description: {
+            en: "Production PWA for auto shops to log license plates with Gemini Vision scanning, Flash Lite text formatting, and Google Sheets sync — cutting repair-order logging time by ~80% across two offices.",
+            es: "PWA en producción para talleres: escaneo de placas con Gemini Vision, formato con Flash Lite y sync a Google Sheets — reduce ~80% el tiempo de registro de órdenes.",
+            pt: "PWA em produção para oficinas: leitura de placas com Gemini Vision, formatação com Flash Lite e sync com Google Sheets — corta ~80% o tempo de registro de ordens."
+        },
+        tags: ["React 19", "TypeScript", "Gemini Vision", "PWA", "Tailwind CSS"],
+        links: [
+            { kind: "demo", url: "https://plate-spotter.vercel.app" },
+            { kind: "code", url: "https://github.com/PaulPio/plate-spotter" }
+        ]
+    },
+    {
+        id: "iot-lab",
+        category: "personal",
+        year: "2026",
+        image: "assets/thumbs/iot.png",
+        title: {
+            en: "ESP32 & Raspberry Pi IoT Lab",
+            es: "Lab IoT ESP32 y Raspberry Pi",
+            pt: "Lab IoT ESP32 e Raspberry Pi"
+        },
+        summary: {
+            en: "ESP32 sensor servers plus a Raspberry Pi dashboard with history, charts and remote access over Tailscale.",
+            es: "Servidores de sensores en ESP32 y un dashboard en Raspberry Pi con historial, gráficos y acceso remoto vía Tailscale.",
+            pt: "Servidores de sensores no ESP32 e um dashboard no Raspberry Pi com histórico, gráficos e acesso remoto via Tailscale."
+        },
+        description: {
+            en: "Personal IoT lab: ESP32 Wi-Fi web servers for LED control and DHT11 temp/humidity, plus a Raspberry Pi Flask dashboard with SQLite history, charts, and remote access via Tailscale.",
+            es: "Lab IoT personal: servidores Wi-Fi en ESP32 para LED y DHT11, más un dashboard Flask en Raspberry Pi con historial SQLite, gráficos y acceso remoto vía Tailscale.",
+            pt: "Lab IoT pessoal: servidores Wi-Fi no ESP32 para LED e DHT11, mais um dashboard Flask no Raspberry Pi com histórico SQLite, gráficos e acesso remoto via Tailscale."
+        },
+        tags: ["ESP32", "Raspberry Pi", "DHT11", "Flask", "SQLite"],
+        links: [
+            { kind: "code", url: "https://github.com/PaulPio/IOT" }
         ]
     },
     {
         id: "finance-flow",
-        featured: false,
-        image: "assets/thumbs/finance-flow.png",
+        category: "personal",
         year: "2026",
+        image: "assets/thumbs/finance-flow.png",
         title: {
             en: "FinanceFlow",
             es: "FinanceFlow",
             pt: "FinanceFlow"
+        },
+        summary: {
+            en: "Personal finance dashboard with an AI advisor chatbot and interactive charts.",
+            es: "Panel de finanzas personales con un chatbot asesor de IA y gráficos interactivos.",
+            pt: "Painel de finanças pessoais com um chatbot consultor de IA e gráficos interativos."
         },
         description: {
             en: "Full-stack personal finance dashboard with AI advisor chatbot, interactive charts, and secure authentication.",
             es: "Panel de finanzas personales full-stack con chatbot asesor de IA, gráficos interactivos y autenticación segura.",
             pt: "Painel financeiro pessoal full-stack com chatbot consultor de IA, gráficos interativos e autenticação segura."
         },
-        category: "personal",
         tags: ["React", "Node", "MongoDB", "Gemini AI"],
         links: [
-            { text: "Live Demo", url: "https://finance-flow-lac.vercel.app", kind: "demo" },
-            { text: "View Code", url: "https://github.com/PaulPio/financeFlow", kind: "code" }
+            { kind: "demo", url: "https://finance-flow-lac.vercel.app" },
+            { kind: "code", url: "https://github.com/PaulPio/financeFlow" }
+        ]
+    },
+    {
+        id: "gradtrack",
+        category: "personal",
+        year: "2025",
+        image: "assets/thumbs/gradtrack.png",
+        title: {
+            en: "GradTrack AI Agent",
+            es: "Agente de IA GradTrack",
+            pt: "Agente de IA GradTrack"
+        },
+        summary: {
+            en: "Plan and visualize academic pathways and transfer options from real course and university data.",
+            es: "Planifica y visualiza rutas académicas y opciones de transferencia con datos reales de cursos y universidades.",
+            pt: "Planeje e visualize caminhos acadêmicos e opções de transferência com dados reais de cursos e universidades."
+        },
+        description: {
+            en: "AI-powered web app to help students explore, plan, and visualize academic pathways and transfer options using real course and university data.",
+            es: "Aplicación web impulsada por IA para ayudar a los estudiantes a explorar, planificar y visualizar rutas académicas y opciones de transferencia.",
+            pt: "Aplicação web baseada em IA para ajudar estudantes a explorar, planejar e visualizar caminhos acadêmicos e opções de transferência."
+        },
+        tags: ["TypeScript", "React", "Gemini API", "Tailwind CSS"],
+        links: [
+            { kind: "demo", url: "https://mdcgradtrack.netlify.app/" },
+            { kind: "code", url: "https://github.com/PaulPio/GradTrack/tree/AIAgent" }
+        ]
+    },
+    {
+        id: "nous-core",
+        category: "community",
+        year: "2026",
+        event: {
+            en: "Open source",
+            es: "Open source",
+            pt: "Open source"
+        },
+        image: "assets/thumbs/nous-core.png",
+        title: {
+            en: "OpenRouter Provider (nous-core)",
+            es: "Provider OpenRouter (nous-core)",
+            pt: "Provider OpenRouter (nous-core)"
+        },
+        summary: {
+            en: "Certified OpenRouter provider for nous-core with shared ChatCompletions architecture; passed multi-round maintainer review.",
+            es: "Provider certificado de OpenRouter para nous-core con arquitectura ChatCompletions compartida; superó varias rondas de review.",
+            pt: "Provider certificado da OpenRouter para o nous-core com arquitetura ChatCompletions compartilhada; passou por várias rodadas de review."
+        },
+        description: {
+            en: "Open-source contribution to nous-core: certified OpenRouter provider leaf with shared ChatCompletions architecture and model discovery. Passed multi-round maintainer review on auth fallback safety and API key validation.",
+            es: "Contribución open source a nous-core: provider certificado de OpenRouter con arquitectura ChatCompletions compartida y descubrimiento de modelos. Superó varias rondas de review de mantenedores.",
+            pt: "Contribuição open source ao nous-core: provider certificado da OpenRouter com arquitetura ChatCompletions compartilhada e descoberta de modelos. Passou por várias rodadas de review dos maintainers."
+        },
+        tags: ["TypeScript", "Node.js", "OpenRouter", "REST APIs", "LLM Infra"],
+        links: [
+            { kind: "pr", url: "https://github.com/orthogonalhq/nous-core/pull/410" },
+            { kind: "repo", url: "https://github.com/orthogonalhq/nous-core" }
+        ]
+    },
+    {
+        id: "refocus",
+        category: "community",
+        year: "2026",
+        event: "INIT FIU Build",
+        image: "assets/thumbs/refocus.png",
+        title: {
+            en: "ReFocus",
+            es: "ReFocus",
+            pt: "ReFocus"
+        },
+        summary: {
+            en: "Privacy-first desktop focus coach. On the Intelligence team, building local computer-vision models.",
+            es: "Coach de concentración de escritorio que prioriza la privacidad. En el equipo de Inteligencia, con modelos locales de visión por computadora.",
+            pt: "Coach de foco para desktop com privacidade em primeiro lugar. No time de Inteligência, com modelos locais de visão computacional."
+        },
+        description: {
+            en: "AI-powered desktop productivity coach. On the Intelligence Team for INIT FIU Build — computer vision models that analyze engagement locally in real time for a privacy-first focus coach.",
+            es: "Coach de productividad de escritorio con IA. En el equipo de Inteligencia de INIT FIU Build — visión por computadora local en tiempo real, privacy-first.",
+            pt: "Coach de produtividade desktop com IA. No time de Inteligência do INIT FIU Build — visão computacional local em tempo real, privacy-first."
+        },
+        tags: ["Python", "OpenCV", "MediaPipe", "NumPy"],
+        links: [
+            { kind: "code", url: "https://github.com/AlexWS12/ReFocus" }
         ]
     },
     {
         id: "water-quality",
-        featured: true,
-        image: "assets/thumbs/water-quality.png",
+        category: "class",
         year: "2025",
+        image: "assets/thumbs/water-quality.png",
         title: {
             en: "Water Quality Dashboard",
             es: "Tablero de Calidad del Agua",
             pt: "Painel de Qualidade da Água"
+        },
+        summary: {
+            en: "Full-stack app for exploring ocean water-quality data with interactive charts and filters.",
+            es: "App full-stack para explorar datos de calidad del agua del océano con gráficos y filtros interactivos.",
+            pt: "App full-stack para explorar dados de qualidade da água do oceano com gráficos e filtros interativos."
         },
         description: {
             en: "Full-stack web app for monitoring ocean water quality data with interactive visualizations and real-time filtering.",
             es: "Aplicación web full-stack para monitorear datos de calidad del agua del océano con visualizaciones interactivas.",
             pt: "Aplicação web full-stack para monitorar dados de qualidade da água do oceano com visualizações interativas."
         },
-        category: "school",
         tags: ["Python", "Flask", "Streamlit", "MongoDB"],
         links: [
-            { text: "View Code", url: "https://github.com/PaulPio/ClassProjectIR2025", kind: "code" }
+            { kind: "code", url: "https://github.com/PaulPio/ClassProjectIR2025" }
         ]
     },
     {
         id: "fiu-a3",
-        featured: false,
-        accent: "pink",
+        category: "class",
         year: "2024",
         title: {
             en: "Event Organizer System",
             es: "Sistema Organizador de Eventos",
             pt: "Sistema Organizador de Eventos"
         },
+        summary: {
+            en: "Java CLI for managing events, with custom date classes, validation and sorting.",
+            es: "CLI en Java para gestionar eventos, con clases de fecha propias, validación y ordenamiento.",
+            pt: "CLI em Java para gerenciar eventos, com classes de data próprias, validação e ordenação."
+        },
         description: {
             en: "Java CLI event management app with custom Date/DateTime classes, validation, exception handling, and OOP sorting.",
             es: "Aplicación CLI Java de gestión de eventos con clases Date/DateTime, validación y ordenamiento OOP.",
             pt: "Aplicativo CLI Java de gerenciamento de eventos com classes Date/DateTime, validação e ordenação OOP."
         },
-        category: "school",
         tags: ["Java", "OOP", "CLI"],
         links: [
-            { text: "View Code", url: "https://github.com/PaulPio/FIUProjects/tree/main/A3", kind: "code" }
+            { kind: "code", url: "https://github.com/PaulPio/FIUProjects/tree/main/A3" }
         ]
     },
     {
         id: "fiu-a4",
-        featured: false,
-        accent: "cyan",
+        category: "class",
         year: "2024",
         title: {
             en: "Alphabet Sum Puzzle Solver",
             es: "Solucionador de Suma Alfabética",
             pt: "Solucionador de Soma Alfabética"
         },
+        summary: {
+            en: "Recursive backtracking solver for cryptarithmetic puzzles.",
+            es: "Solucionador con backtracking recursivo para acertijos criptoaritméticos.",
+            pt: "Solucionador com backtracking recursivo para quebra-cabeças criptoaritméticos."
+        },
         description: {
             en: "Recursive backtracking CSP solver for cryptarithmetic puzzles with constraint satisfaction and pruning.",
             es: "Solucionador CSP de retroceso recursivo para rompecabezas criptoaritméticos.",
             pt: "Solucionador CSP de backtracking recursivo para quebra-cabeças criptoaritméticos."
         },
-        category: "school",
         tags: ["Java", "Algorithms", "Recursion"],
         links: [
-            { text: "View Code", url: "https://github.com/PaulPio/FIUProjects/tree/main/A4", kind: "code" }
+            { kind: "code", url: "https://github.com/PaulPio/FIUProjects/tree/main/A4" }
         ]
     },
     {
         id: "data-utility",
-        featured: false,
-        accent: "green",
+        category: "class",
         year: "2024",
         title: {
             en: "Data Processing Utility",
             es: "Utilidad de Procesamiento de Datos",
             pt: "Utilitário de Processamento de Dados"
         },
+        summary: {
+            en: "Reusable Java utility for validation, file I/O, statistics and sorting.",
+            es: "Utilidad Java reutilizable para validación, E/S de archivos, estadísticas y ordenamiento.",
+            pt: "Utilitário Java reutilizável para validação, E/S de arquivos, estatísticas e ordenação."
+        },
         description: {
             en: "Reusable Java utility for input validation, file I/O, statistical calculations, array manipulation, and sorting.",
             es: "Utilidad Java reutilizable para validación, E/S de archivos, cálculos estadísticos y ordenamiento.",
             pt: "Utilitário Java reutilizável para validação, E/S de arquivos, cálculos estatísticos e ordenação."
         },
-        category: "school",
         tags: ["Java", "OOP", "File I/O"],
         links: [
-            { text: "View Code", url: "https://github.com/PaulPio/FIUProjects", kind: "code" }
+            { kind: "code", url: "https://github.com/PaulPio/FIUProjects" }
         ]
     }
 ];
 
 const translations = {
     en: {
-        nav_home: "HOME",
-        nav_about: "ABOUT",
-        nav_work: "WORK",
-        nav_exp: "EXP",
-        nav_skills: "SKILLS",
-        nav_edu: "EDU",
-        nav_extra: "EXTRA",
-        nav_contact_short: "CONTACT",
-        nav_resume: "RESUME",
-        hero_insert: "INSERT COIN TO CONTINUE",
-        hero_title_pre: "AI ENGINEER WHO SHIPS —",
-        hero_title_highlight: "REAL SYSTEMS",
-        hero_title_post: "FOR REAL USERS.",
-        hero_desc: "I build production AI apps, vision tools, and agent infrastructure — from lecture copilots to smart-city IoT. Looking for SWE, AI, and Forward Deployed Engineer internships.",
-        btn_view_work: "▶ VIEW WORK",
-        btn_contact: "CONTACT",
-        status_player: "PLAYER",
-        status_player_val: "ONLINE",
-        status_mode: "MODE",
-        status_mode_val: "SWE_AI_FDE",
-        status_map: "MAP",
-        status_map_val: "MIAMI_FL",
-        status_class: "CLASS",
-        status_class_val: "AI_ENGINEER",
-        section_about_label: "ABOUT.ME",
-        about_desc_1: "I'm an AI engineer in Miami and a CS student at FIU (GPA 3.76, B.S. expected Apr 2028), after finishing my A.A. at Miami Dade College with a 4.00. I build production systems that combine full-stack software with LLMs, computer vision, and IoT.",
-        about_desc_2: "I'm looking for Software Engineering, AI/ML, and Forward Deployed Engineer internships. Recent wins include 2nd place at ShellHacks 2026 (UtiliTies) and 1st place at 305 SummerCodex (ResumeFit).",
-        section_github: "GITHUB_ACTIVITY",
-        section_projects_label: "LOAD_PROJECTS.DAT",
-        filter_featured: "FEATURED",
-        filter_all: "ALL",
-        filter_personal: "PERSONAL",
-        filter_school: "SCHOOL",
-        link_demo: "▶ PLAY DEMO",
-        link_code: "VIEW SOURCE",
-        link_details: "DETAILS ▶",
-        thumb_alt: "{title} preview",
-        section_exp_coral_label: "LEVEL_02: CITY_OF_CORAL_GABLES",
-        section_exp_label: "LEVEL_03: STRIDE_RENT_A_CAR",
-        section_exp_buo_label: "LEVEL_04: BUO",
-        job_title_coral: "SOFTWARE ENGINEER INTERN",
-        job_period_coral: "MAY — JUN 2026",
-        job_coral_desc_1: "▸ Engineered an AI-powered smart city kiosk proof of concept on a Raspberry Pi 5 in 3 weeks, turning raw hardware into a functional interactive IoT installation for the city.",
-        job_coral_desc_2: "▸ Programmed a state-driven Pygame frontend to manage the AI avatar's lifecycle, triggering Gemini Veo-generated video states (Idle, Listening, Speaking) in real time.",
-        job_title_stride: "SOFTWARE ENGINEER",
-        job_period_stride: "DEC 2025 — MAY 2026",
-        job_stride_desc_2: "▸ Developed DisputeDefender, an AI tool that extracts rental agreement data from PDFs and generates bank-ready rebuttal letters, cutting chargeback response time 90% — from 30 minutes to under 3.",
-        job_stride_desc_3: "▸ Shipped every feature from requirement to production as the sole engineer across reservations, fleet availability, and chargeback systems.",
-        job_title_buo: "SOFTWARE ENGINEER INTERN",
-        job_period_buo: "JAN 2026 — APR 2026",
-        job_buo_desc_1: "▸ Built the core dining hall data pipeline powering Buo's iOS app (live on the App Store).",
-        job_buo_desc_2: "▸ Designed database tables and integrated Mistral AI to normalize scraped meal data.",
-        section_exp_fiu_label: "LEVEL_01: FIU_RESEARCH",
-        job_title_fiu: "UNDERGRADUATE RESEARCH ASSISTANT",
-        job_period_fiu: "AUG 2026 — PRESENT",
-        job_fiu_desc_1: "▸ Develop C# and Unity modules for an XR/AR training program built for the FIU Police Department, taking features from requirement through testing and demo on the Apple Vision Pro.",
-        job_fiu_desc_2: "▸ Created character animations in Unity through the Mixamo MCP pipeline, expanding the trainee scenarios the simulation supports.",
-        job_fiu_desc_3: "▸ Integrated local LLM calls into the XR/AR simulation so the virtual character reacts to each trainee in real time.",
-        job_fiu_desc_4: "▸ Wrote Python logging scripts that capture structured training session data and improved the trainer review dashboard.",
-        job_stride_desc_1: "▸ Architected a 6-module enterprise dashboard integrating the Rently and HQ Car Rental APIs to manage 1,200+ vehicles and 5,000 monthly reservations, saving 45+ hours of manual work weekly.",
-        job_title_stride_sales: "SALES SUPERVISOR",
-        job_period_stride_sales: "SEP 2022 — DEC 2025",
-        job_stride_sales_desc_1: "▸ Supervised sales staff while processing customer reservations and resolving complaints for a fleet of 1,200+ vehicles.",
-        job_stride_sales_desc_2: "▸ Coordinated rental car damage claims with insurance companies and wrote chargeback rebuttal letters for banks — the manual process I later automated with DisputeDefender.",
-        job_stride_sales_desc_3: "▸ Compiled monthly sales and insurance reports in Excel using VLOOKUP, Power Query, pivot tables, and charts.",
-        stat_faster_response: "FASTER CHARGEBACK RESPONSE",
-        stat_reservations_month: "RESERVATIONS / MO",
-        stat_vehicles_managed: "VEHICLES MANAGED",
-        stat_saved_week: "SAVED / WEEK",
-        section_skills_label: "INVENTORY.SYS",
-        section_edu_label: "ACHIEVEMENTS_UNLOCKED",
-        edu_school_short: "FIU — B.S. CS",
-        edu_details: "Expected Apr 2028 · GPA 3.76/4.00",
-        edu_coursework: "Data Structures & Algorithms · OOP · Database Systems · Software Engineering · Networks · OS",
-        edu_mdc_school: "MDC — A.A. COMPUTER SCIENCE",
-        edu_mdc_details: "Jan — Dec 2024 · GPA 4.00/4.00",
-        edu_mdc_desc: "Associate of Arts in Computer Science at Miami Dade College — foundation in programming, algorithms, and systems before transferring to FIU.",
-        section_certs_label: "CERTIFICATIONS",
-        cert_verify: "VERIFY ↗",
-        cert_view_all: "VIEW ALL ↗",
-        cert_date_aug_2026: "AUG 2026",
-        cert_date_jul_2026: "JUL 2026",
-        cert_date_jun_2026: "JUN 2026",
-        cert_date_apr_2026: "APR 2026",
-        edu_platzi_title: "20+ COURSE CERTIFICATES",
-        section_extra_label: "BONUS_STAGE: EXTRACURRICULAR",
-        extra_title_ambassador: "RESEARCH AMBASSADOR",
-        extra_period_ambassador: "SEP 2026 — PRESENT",
-        extra_org_ambassador: "Florida International University · Miami, FL",
-        extra_ambassador_desc_1: "▸ Help FIU students discover and pursue undergraduate research opportunities across campus.",
-        section_clubs_label: "CLUBS_AND_ORGS",
-        section_contact_label: "SEND_MESSAGE.EXE",
-        contact_desc: "I'm actively seeking Software Engineering, AI, and Forward Deployed Engineer internships. Let's talk about how I can ship with your team.",
-        contact_name: "Your Name",
-        contact_email: "Your Email",
-        contact_message: "Your Message",
+        skip_link: "Skip to content",
+        nav_label: "Sections",
+        nav_work: "Work",
+        nav_exp: "Experience",
+        nav_about: "About",
+        nav_edu: "Education",
+        nav_contact: "Contact",
+        nav_links: "Links ↗",
+        nav_resume: "Résumé ↓",
+        lang_label: "Language",
+        menu_open: "Open menu",
+        menu_close: "Close menu",
+        theme_to_light: "Switch to light theme",
+        theme_to_dark: "Switch to dark theme",
+        theme_light: "Light theme",
+        theme_dark: "Dark theme",
+
+        hero_eyebrow: "> Player 1 · Miami, FL",
+        hero_title: "AI engineer who ships real systems for real users.",
+        hero_intro: "I build production AI apps, vision tools, and agent infrastructure, from lecture copilots to smart-city IoT. CS student at FIU in Miami.",
+        hero_open: "Open to SWE, AI/ML and Forward Deployed Engineer internships",
+        scores_label: "High scores",
+
+        work_eyebrow: "Work",
+        work_title: "Projects",
+        projects_count: "{n} projects",
+        tabs_label: "Project categories",
+        cat_hackathon: "Hackathons",
+        cat_personal: "Personal",
+        cat_community: "Open source & clubs",
+        cat_class: "Class",
+        cat_all: "All",
+        link_demo: "Live demo ↗",
+        link_code: "Code ↗",
+        link_devpost: "Devpost ↗",
+        link_pr: "Pull request ↗",
+        link_repo: "Repo ↗",
+        thumb_alt: "{title} screenshot",
+
+        exp_eyebrow: "Experience",
+        exp_title: "Where I've shipped",
+        job_fiu_when: "Aug 2026 – Present",
+        job_fiu_title: "Undergraduate Research Assistant",
+        job_fiu_1: "Build C# and Unity modules for an XR/AR training program for the FIU Police Department, demoed on Apple Vision Pro.",
+        job_fiu_2: "Integrated local LLM calls so the virtual character reacts to each trainee in real time.",
+        job_fiu_3: "Created character animations through the Mixamo MCP pipeline and wrote Python logging that feeds the trainer review dashboard.",
+        job_intern_title: "Software Engineer Intern",
+        job_coral_when: "May – Jun 2026",
+        job_coral_1: "Built an AI smart-city kiosk proof of concept on a Raspberry Pi 5 in 3 weeks.",
+        job_coral_2: "Programmed a state-driven Pygame frontend that plays Gemini Veo avatar states (idle, listening, speaking) in real time.",
+        job_buo_when: "Jan – Apr 2026",
+        job_buo_1: "Built the core dining-hall data pipeline behind Buo's iOS app, live on the App Store.",
+        job_buo_2: "Designed the database tables and used Mistral AI to normalize scraped meal data.",
+        job_stride_when: "Dec 2025 – May 2026",
+        job_stride_title: "Software Engineer",
+        job_stride_1: "Sole engineer: shipped every feature from requirement to production across reservations, fleet availability and chargebacks.",
+        job_stride_2: "Architected a 6-module dashboard on the Rently and HQ Car Rental APIs, saving 45+ hours of manual work a week.",
+        job_stride_3: "Built DisputeDefender, which drafts bank-ready chargeback rebuttals from rental PDFs: 30 minutes down to under 3.",
+        job_stride_earlier: "Earlier: Sales Supervisor, Sep 2022 – Dec 2025. I wrote the chargeback rebuttals by hand that I later automated.",
+        stat_chargebacks: "faster chargebacks",
+        stat_reservations_value: "5,000+",
+        stat_reservations: "reservations / mo",
+        stat_vehicles_value: "1,200+",
+        stat_vehicles: "vehicles",
+        stat_saved: "saved / week",
+
+        about_eyebrow: "About",
+        about_title: "Background and skills",
+        about_1: "I'm an AI engineer in Miami and a CS student at FIU (GPA 3.76, B.S. expected Apr 2028), after finishing my A.A. at Miami Dade College with a 4.00. I build production systems that combine full-stack software with LLMs, computer vision, and IoT.",
+        about_2: "Recent wins: 1st place at 305 SummerCodex (ResumeFit), 2nd place at ShellHacks 2026 (UtiliTies), and MLH Best Use of Tiger Data at SharkByte 2026 (SortArm).",
+        skills_lang_label: "Languages",
+        skills_ai_label: "AI",
+        skills_ai: "Gemini · Claude · Gemma · Mistral AI · Hermes · local LLMs · agents · computer vision",
+        skills_web_label: "Web & cloud",
+        skills_hw_label: "Hardware & XR",
+        skills_speaks_label: "Speaks",
+        skills_speaks: "English · Spanish · Portuguese",
+
+        edu_eyebrow: "Education",
+        edu_title: "Degrees and certificates",
+        edu_label: "Education",
+        edu_fiu_degree: "B.S. Computer Science",
+        edu_fiu_when: "Exp. Apr 2028 · GPA 3.76",
+        edu_fiu_courses: "Data Structures & Algorithms · OOP · Database Systems · Software Engineering · Networks · OS",
+        edu_mdc_degree: "A.A. Computer Science",
+        activities_label: "Activities",
+        amb_title: "Research Ambassador",
+        amb_when: "Sep 2026 – Present",
+        amb_desc: "I help FIU students discover and pursue undergraduate research across campus.",
+        clubs_label: "Clubs:",
+        certs_label: "Certificates",
+        date_aug_2026: "Aug 2026",
+        date_jul_2026: "Jul 2026",
+        date_jun_2026: "Jun 2026",
+        date_apr_2026: "Apr 2026",
+        platzi_title: "20+ course certificates ↗",
+        platzi_topics: "Web · Python · JS",
+
+        contact_eyebrow: "Contact",
+        contact_title: "Let's talk",
+        contact_intro: "I'm looking for Software Engineering, AI/ML and Forward Deployed Engineer internships. Tell me what you're building.",
         contact_or_email: "Or email me directly:",
-        btn_send: "▶ SEND MESSAGE",
-        footer_text: "&copy; 2026 Paul Piotrowski. INSERT COIN TO REPLAY."
+        all_links: "All links ↗",
+        form_name: "Name",
+        form_email: "Email",
+        form_message: "Message",
+        ph_name: "Your name",
+        ph_email: "you@company.com",
+        ph_message: "What are you working on?",
+        form_send: "Send message",
+        form_sending: "Sending…",
+        form_sent: "Message sent. Thanks!",
+        form_error: "Something went wrong. Try email instead.",
+        footer_text: "© 2026 Paul Piotrowski · Insert coin to replay"
     },
     es: {
-        nav_home: "INICIO",
-        nav_about: "SOBRE",
-        nav_work: "TRABAJO",
-        nav_exp: "EXP",
-        nav_skills: "SKILLS",
-        nav_edu: "EDU",
-        nav_extra: "EXTRA",
-        nav_contact_short: "CONTACTO",
-        nav_resume: "CV",
-        hero_insert: "INSERTA MONEDA PARA CONTINUAR",
-        hero_title_pre: "INGENIERO DE IA QUE ENVÍA —",
-        hero_title_highlight: "SISTEMAS REALES",
-        hero_title_post: "A USUARIOS REALES.",
-        hero_desc: "Construyo apps de IA en producción, herramientas de visión e infraestructura de agentes — de copilots de clases a IoT de ciudad inteligente. Busco pasantías SWE, IA y Forward Deployed Engineer.",
-        btn_view_work: "▶ VER TRABAJO",
-        btn_contact: "CONTACTO",
-        status_player: "JUGADOR",
-        status_player_val: "EN LÍNEA",
-        status_mode: "MODO",
-        status_mode_val: "SWE_IA_FDE",
-        status_map: "MAPA",
-        status_map_val: "MIAMI_FL",
-        status_class: "CLASE",
-        status_class_val: "AI_ENGINEER",
-        section_about_label: "SOBRE.MI",
-        about_desc_1: "Soy ingeniero de IA en Miami y estudiante de CS en FIU (GPA 3.76, B.S. esperado abr 2028), tras terminar mi A.A. en Miami Dade College con 4.00. Construyo sistemas en producción que combinan full-stack con LLMs, visión por computadora e IoT.",
-        about_desc_2: "Busco prácticas en Ingeniería de Software, IA/ML y Forward Deployed Engineer. Entre mis logros recientes están el 2.º lugar en ShellHacks 2026 (UtiliTies) y el 1.er lugar en 305 SummerCodex (ResumeFit).",
-        section_github: "ACTIVIDAD_GITHUB",
-        section_projects_label: "CARGAR_PROYECTOS.DAT",
-        filter_featured: "DESTACADOS",
-        filter_all: "TODOS",
-        filter_personal: "PERSONALES",
-        filter_school: "ESCUELA",
-        link_demo: "▶ VER DEMO",
-        link_code: "VER CÓDIGO",
-        link_details: "DETALLES ▶",
-        thumb_alt: "Vista previa de {title}",
-        section_exp_coral_label: "NIVEL_02: CITY_OF_CORAL_GABLES",
-        section_exp_label: "NIVEL_03: STRIDE_RENT_A_CAR",
-        section_exp_buo_label: "NIVEL_04: BUO",
-        job_title_coral: "PASANTE DE INGENIERÍA DE SOFTWARE",
-        job_period_coral: "MAY — JUN 2026",
-        job_coral_desc_1: "▸ Diseñé un POC de kiosco de ciudad inteligente con IA en Raspberry Pi 5 en 3 semanas, convirtiendo hardware en bruto en una instalación IoT interactiva funcional.",
-        job_coral_desc_2: "▸ Programé un frontend Pygame con estados para el ciclo de vida del avatar de IA, disparando videos Gemini Veo (Idle, Listening, Speaking) en tiempo real.",
-        job_title_stride: "INGENIERO DE SOFTWARE",
-        job_period_stride: "DIC 2025 — MAY 2026",
-        job_stride_desc_2: "▸ Desarrollé DisputeDefender, una herramienta de IA que extrae datos de contratos en PDF y genera cartas de refutación listas para el banco, reduciendo 90% el tiempo de respuesta a contracargos — de 30 minutos a menos de 3.",
-        job_stride_desc_3: "▸ Llevé cada funcionalidad del requisito a producción como único ingeniero en reservas, disponibilidad de flota y contracargos.",
-        job_title_buo: "PASANTE DE INGENIERÍA DE SOFTWARE",
-        job_period_buo: "ENE 2026 — ABR 2026",
-        job_buo_desc_1: "▸ Construí el pipeline de datos de comedores que impulsa la app iOS de Buo (en el App Store).",
-        job_buo_desc_2: "▸ Diseñé tablas de BD e integré Mistral AI para normalizar datos de menús.",
-        section_exp_fiu_label: "NIVEL_01: FIU_RESEARCH",
-        job_title_fiu: "ASISTENTE DE INVESTIGACIÓN",
-        job_period_fiu: "AGO 2026 — PRESENTE",
-        job_fiu_desc_1: "▸ Desarrollo módulos en C# y Unity para un programa de entrenamiento XR/AR del Departamento de Policía de FIU, del requisito a pruebas y demo en el Apple Vision Pro.",
-        job_fiu_desc_2: "▸ Creé animaciones de personajes en Unity con el pipeline Mixamo MCP, ampliando los escenarios de entrenamiento que soporta la simulación.",
-        job_fiu_desc_3: "▸ Integré llamadas a LLMs locales en la simulación XR/AR para que el personaje virtual reaccione a cada aprendiz en tiempo real.",
-        job_fiu_desc_4: "▸ Escribí scripts de logging en Python que capturan datos estructurados de cada sesión y mejoré el dashboard de revisión de los instructores.",
-        job_stride_desc_1: "▸ Arquitecté un dashboard empresarial de 6 módulos que integra las APIs de Rently y HQ Car Rental para gestionar 1,200+ vehículos y 5,000 reservas mensuales, ahorrando 45+ horas de trabajo manual por semana.",
-        job_title_stride_sales: "SUPERVISOR DE VENTAS",
-        job_period_stride_sales: "SEP 2022 — DIC 2025",
-        job_stride_sales_desc_1: "▸ Supervisé al equipo de ventas mientras procesaba reservas y resolvía quejas de clientes para una flota de 1,200+ vehículos.",
-        job_stride_sales_desc_2: "▸ Coordiné reclamos de daños con aseguradoras y redacté cartas de refutación de contracargos para bancos — el proceso manual que luego automaticé con DisputeDefender.",
-        job_stride_sales_desc_3: "▸ Preparé reportes mensuales de ventas y seguros en Excel con VLOOKUP, Power Query, tablas dinámicas y gráficos.",
-        stat_faster_response: "RESPUESTA DE CONTRACARGO MÁS RÁPIDA",
-        stat_reservations_month: "RESERVAS / MES",
-        stat_vehicles_managed: "VEHÍCULOS GESTIONADOS",
-        stat_saved_week: "AHORRADAS / SEMANA",
-        section_skills_label: "INVENTARIO.SYS",
-        section_edu_label: "LOGROS_DESBLOQUEADOS",
-        edu_school_short: "FIU — B.S. CS",
-        edu_details: "Esperado Abr 2028 · GPA 3.76/4.00",
-        edu_coursework: "Estructuras de Datos y Algoritmos · POO · Bases de Datos · Ingeniería de Software · Redes · SO",
-        edu_mdc_school: "MDC — A.A. CIENCIAS DE LA COMPUTACIÓN",
-        edu_mdc_details: "Ene — Dic 2024 · GPA 4.00/4.00",
-        edu_mdc_desc: "Associate of Arts en Ciencias de la Computación en Miami Dade College — base en programación, algoritmos y sistemas antes de transferir a FIU.",
-        section_certs_label: "CERTIFICACIONES",
-        cert_verify: "VERIFICAR ↗",
-        cert_view_all: "VER TODOS ↗",
-        cert_date_aug_2026: "AGO 2026",
-        cert_date_jul_2026: "JUL 2026",
-        cert_date_jun_2026: "JUN 2026",
-        cert_date_apr_2026: "ABR 2026",
-        edu_platzi_title: "20+ CERTIFICADOS DE CURSOS",
-        section_extra_label: "NIVEL_BONUS: EXTRACURRICULARES",
-        extra_title_ambassador: "EMBAJADOR DE INVESTIGACIÓN",
-        extra_period_ambassador: "SEP 2026 — PRESENTE",
-        extra_org_ambassador: "Florida International University · Miami, FL",
-        extra_ambassador_desc_1: "▸ Ayudo a estudiantes de FIU a descubrir y conseguir oportunidades de investigación de pregrado en todo el campus.",
-        section_clubs_label: "CLUBES_Y_ORGS",
-        section_contact_label: "ENVIAR_MENSAJE.EXE",
-        contact_desc: "Busco activamente pasantías en Ingeniería de Software, IA y Forward Deployed Engineer. Hablemos de cómo puedo aportar a su equipo.",
-        contact_name: "Tu Nombre",
-        contact_email: "Tu Correo",
-        contact_message: "Tu Mensaje",
+        skip_link: "Saltar al contenido",
+        nav_label: "Secciones",
+        nav_work: "Trabajo",
+        nav_exp: "Experiencia",
+        nav_about: "Sobre mí",
+        nav_edu: "Educación",
+        nav_contact: "Contacto",
+        nav_links: "Links ↗",
+        nav_resume: "CV ↓",
+        lang_label: "Idioma",
+        menu_open: "Abrir menú",
+        menu_close: "Cerrar menú",
+        theme_to_light: "Cambiar a tema claro",
+        theme_to_dark: "Cambiar a tema oscuro",
+        theme_light: "Tema claro",
+        theme_dark: "Tema oscuro",
+
+        hero_eyebrow: "> Jugador 1 · Miami, FL",
+        hero_title: "Ingeniero de IA que lanza sistemas reales para usuarios reales.",
+        hero_intro: "Construyo apps de IA en producción, herramientas de visión e infraestructura de agentes, de copilotos de clases a IoT de ciudad inteligente. Estudiante de CS en FIU, en Miami.",
+        hero_open: "Disponible para pasantías de SWE, IA/ML y Forward Deployed Engineer",
+        scores_label: "Récords",
+
+        work_eyebrow: "Trabajo",
+        work_title: "Proyectos",
+        projects_count: "{n} proyectos",
+        tabs_label: "Categorías de proyectos",
+        cat_hackathon: "Hackathons",
+        cat_personal: "Personales",
+        cat_community: "Open source y clubes",
+        cat_class: "De clase",
+        cat_all: "Todos",
+        link_demo: "Demo ↗",
+        link_code: "Código ↗",
+        link_devpost: "Devpost ↗",
+        link_pr: "Pull request ↗",
+        link_repo: "Repo ↗",
+        thumb_alt: "Captura de {title}",
+
+        exp_eyebrow: "Experiencia",
+        exp_title: "Dónde he construido",
+        job_fiu_when: "Ago 2026 – Presente",
+        job_fiu_title: "Asistente de investigación de pregrado",
+        job_fiu_1: "Desarrollo módulos en C# y Unity para un programa de entrenamiento XR/AR del Departamento de Policía de FIU, con demo en Apple Vision Pro.",
+        job_fiu_2: "Integré llamadas a LLMs locales para que el personaje virtual reaccione a cada aprendiz en tiempo real.",
+        job_fiu_3: "Creé animaciones de personajes con el pipeline Mixamo MCP y escribí logging en Python que alimenta el dashboard de revisión de instructores.",
+        job_intern_title: "Pasante de ingeniería de software",
+        job_coral_when: "May – Jun 2026",
+        job_coral_1: "Construí en 3 semanas una prueba de concepto de kiosco de ciudad inteligente con IA sobre una Raspberry Pi 5.",
+        job_coral_2: "Programé un frontend Pygame basado en estados que reproduce los estados del avatar hechos con Gemini Veo (idle, listening, speaking) en tiempo real.",
+        job_buo_when: "Ene – Abr 2026",
+        job_buo_1: "Construí el pipeline de datos de comedores que impulsa la app iOS de Buo, disponible en el App Store.",
+        job_buo_2: "Diseñé las tablas de la base de datos y usé Mistral AI para normalizar los datos de menús extraídos.",
+        job_stride_when: "Dic 2025 – May 2026",
+        job_stride_title: "Ingeniero de software",
+        job_stride_1: "Único ingeniero: llevé cada funcionalidad del requisito a producción en reservas, disponibilidad de flota y contracargos.",
+        job_stride_2: "Diseñé un dashboard de 6 módulos sobre las APIs de Rently y HQ Car Rental, ahorrando 45+ horas de trabajo manual por semana.",
+        job_stride_3: "Desarrollé DisputeDefender, que redacta refutaciones de contracargos listas para el banco a partir de contratos en PDF: de 30 minutos a menos de 3.",
+        job_stride_earlier: "Antes: Supervisor de ventas, sep 2022 – dic 2025. Redactaba a mano las refutaciones de contracargos que luego automaticé.",
+        stat_chargebacks: "contracargos más rápidos",
+        stat_reservations_value: "5,000+",
+        stat_reservations: "reservas / mes",
+        stat_vehicles_value: "1,200+",
+        stat_vehicles: "vehículos",
+        stat_saved: "ahorradas / semana",
+
+        about_eyebrow: "Sobre mí",
+        about_title: "Perfil y habilidades",
+        about_1: "Soy ingeniero de IA en Miami y estudiante de CS en FIU (GPA 3.76, B.S. esperado abr 2028), tras terminar mi A.A. en Miami Dade College con 4.00. Construyo sistemas en producción que combinan full-stack con LLMs, visión por computadora e IoT.",
+        about_2: "Logros recientes: 1.er lugar en 305 SummerCodex (ResumeFit), 2.º lugar en ShellHacks 2026 (UtiliTies) y MLH Best Use of Tiger Data en SharkByte 2026 (SortArm).",
+        skills_lang_label: "Lenguajes",
+        skills_ai_label: "IA",
+        skills_ai: "Gemini · Claude · Gemma · Mistral AI · Hermes · LLMs locales · agentes · visión por computadora",
+        skills_web_label: "Web y nube",
+        skills_hw_label: "Hardware y XR",
+        skills_speaks_label: "Idiomas",
+        skills_speaks: "Inglés · Español · Portugués",
+
+        edu_eyebrow: "Educación",
+        edu_title: "Títulos y certificados",
+        edu_label: "Educación",
+        edu_fiu_degree: "B.S. en Ciencias de la Computación",
+        edu_fiu_when: "Esperado abr 2028 · GPA 3.76",
+        edu_fiu_courses: "Estructuras de Datos y Algoritmos · POO · Bases de Datos · Ingeniería de Software · Redes · SO",
+        edu_mdc_degree: "A.A. en Ciencias de la Computación",
+        activities_label: "Actividades",
+        amb_title: "Embajador de investigación",
+        amb_when: "Sep 2026 – Presente",
+        amb_desc: "Ayudo a estudiantes de FIU a descubrir y conseguir oportunidades de investigación de pregrado en todo el campus.",
+        clubs_label: "Clubes:",
+        certs_label: "Certificados",
+        date_aug_2026: "Ago 2026",
+        date_jul_2026: "Jul 2026",
+        date_jun_2026: "Jun 2026",
+        date_apr_2026: "Abr 2026",
+        platzi_title: "20+ certificados de cursos ↗",
+        platzi_topics: "Web · Python · JS",
+
+        contact_eyebrow: "Contacto",
+        contact_title: "Hablemos",
+        contact_intro: "Busco pasantías en Ingeniería de Software, IA/ML y Forward Deployed Engineer. Cuéntame qué estás construyendo.",
         contact_or_email: "O escríbeme directamente:",
-        btn_send: "▶ ENVIAR MENSAJE",
-        footer_text: "&copy; 2026 Paul Piotrowski. INSERTA MONEDA PARA REPETIR."
+        all_links: "Todos los links ↗",
+        form_name: "Nombre",
+        form_email: "Correo",
+        form_message: "Mensaje",
+        ph_name: "Tu nombre",
+        ph_email: "tu@empresa.com",
+        ph_message: "¿En qué estás trabajando?",
+        form_send: "Enviar mensaje",
+        form_sending: "Enviando…",
+        form_sent: "Mensaje enviado. ¡Gracias!",
+        form_error: "Algo salió mal. Prueba por correo.",
+        footer_text: "© 2026 Paul Piotrowski · Inserta una moneda para volver a jugar"
     },
     pt: {
-        nav_home: "INÍCIO",
-        nav_about: "SOBRE",
-        nav_work: "TRABALHO",
-        nav_exp: "EXP",
-        nav_skills: "SKILLS",
-        nav_edu: "EDU",
-        nav_extra: "EXTRA",
-        nav_contact_short: "CONTATO",
-        nav_resume: "CV",
-        hero_insert: "INSIRA MOEDA PARA CONTINUAR",
-        hero_title_pre: "ENGENHEIRO DE IA QUE ENVIA —",
-        hero_title_highlight: "SISTEMAS REAIS",
-        hero_title_post: "PARA USUÁRIOS REAIS.",
-        hero_desc: "Construo apps de IA em produção, ferramentas de visão e infra de agentes — de copilots de aula a IoT de cidade inteligente. Busco estágios SWE, IA e Forward Deployed Engineer.",
-        btn_view_work: "▶ VER TRABALHO",
-        btn_contact: "CONTATO",
-        status_player: "JOGADOR",
-        status_player_val: "ONLINE",
-        status_mode: "MODO",
-        status_mode_val: "SWE_IA_FDE",
-        status_map: "MAPA",
-        status_map_val: "MIAMI_FL",
-        status_class: "CLASSE",
-        status_class_val: "AI_ENGINEER",
-        section_about_label: "SOBRE.MIM",
-        about_desc_1: "Sou engenheiro de IA em Miami e aluno de CS na FIU (GPA 3.76, B.S. previsto abr 2028), após concluir meu A.A. no Miami Dade College com 4.00. Construo sistemas em produção que combinam full-stack com LLMs, visão computacional e IoT.",
-        about_desc_2: "Busco estágios em Engenharia de Software, IA/ML e Forward Deployed Engineer. Entre as conquistas recentes estão o 2º lugar no ShellHacks 2026 (UtiliTies) e o 1º lugar no 305 SummerCodex (ResumeFit).",
-        section_github: "ATIVIDADE_GITHUB",
-        section_projects_label: "CARREGAR_PROJETOS.DAT",
-        filter_featured: "DESTAQUE",
-        filter_all: "TODOS",
-        filter_personal: "PESSOAIS",
-        filter_school: "ESCOLA",
-        link_demo: "▶ VER DEMO",
-        link_code: "VER CÓDIGO",
-        link_details: "DETALHES ▶",
-        thumb_alt: "Prévia de {title}",
-        section_exp_coral_label: "FASE_02: CITY_OF_CORAL_GABLES",
-        section_exp_label: "FASE_03: STRIDE_RENT_A_CAR",
-        section_exp_buo_label: "FASE_04: BUO",
-        job_title_coral: "ESTAGIÁRIO DE ENGENHARIA DE SOFTWARE",
-        job_period_coral: "MAI — JUN 2026",
-        job_coral_desc_1: "▸ Engenhei um POC de quiosque de cidade inteligente com IA em Raspberry Pi 5 em 3 semanas, transformando hardware bruto em uma instalação IoT interativa funcional.",
-        job_coral_desc_2: "▸ Programei um frontend Pygame com estados para o ciclo de vida do avatar de IA, disparando vídeos Gemini Veo (Idle, Listening, Speaking) em tempo real.",
-        job_title_stride: "ENGENHEIRO DE SOFTWARE",
-        job_period_stride: "DEZ 2025 — MAI 2026",
-        job_stride_desc_2: "▸ Desenvolvi o DisputeDefender, uma ferramenta de IA que extrai dados de contratos em PDF e gera cartas de contestação prontas para o banco, reduzindo em 90% o tempo de resposta a estornos — de 30 minutos para menos de 3.",
-        job_stride_desc_3: "▸ Levei cada funcionalidade do requisito à produção como único engenheiro em reservas, disponibilidade de frota e estornos.",
-        job_title_buo: "ESTAGIÁRIO DE ENGENHARIA DE SOFTWARE",
-        job_period_buo: "JAN 2026 — ABR 2026",
-        job_buo_desc_1: "▸ Construí o pipeline de dados de refeitórios que alimenta o app iOS da Buo (na App Store).",
-        job_buo_desc_2: "▸ Projetei tabelas de BD e integrei Mistral AI para normalizar dados de menus.",
-        section_exp_fiu_label: "FASE_01: FIU_RESEARCH",
-        job_title_fiu: "ASSISTENTE DE PESQUISA",
-        job_period_fiu: "AGO 2026 — PRESENTE",
-        job_fiu_desc_1: "▸ Desenvolvo módulos em C# e Unity para um programa de treinamento XR/AR do Departamento de Polícia da FIU, do requisito aos testes e demo no Apple Vision Pro.",
-        job_fiu_desc_2: "▸ Criei animações de personagens no Unity com o pipeline Mixamo MCP, ampliando os cenários de treinamento que a simulação suporta.",
-        job_fiu_desc_3: "▸ Integrei chamadas a LLMs locais na simulação XR/AR para que o personagem virtual reaja a cada trainee em tempo real.",
-        job_fiu_desc_4: "▸ Escrevi scripts de logging em Python que capturam dados estruturados de cada sessão e melhorei o dashboard de revisão dos instrutores.",
-        job_stride_desc_1: "▸ Arquitetei um dashboard empresarial de 6 módulos integrando as APIs Rently e HQ Car Rental para gerenciar 1.200+ veículos e 5.000 reservas mensais, economizando 45+ horas de trabalho manual por semana.",
-        job_title_stride_sales: "SUPERVISOR DE VENDAS",
-        job_period_stride_sales: "SET 2022 — DEZ 2025",
-        job_stride_sales_desc_1: "▸ Supervisionei a equipe de vendas enquanto processava reservas e resolvia reclamações de clientes para uma frota de 1.200+ veículos.",
-        job_stride_sales_desc_2: "▸ Coordenei sinistros de danos com seguradoras e redigi cartas de contestação de estornos para bancos — o processo manual que depois automatizei com o DisputeDefender.",
-        job_stride_sales_desc_3: "▸ Compilei relatórios mensais de vendas e seguros no Excel com VLOOKUP, Power Query, tabelas dinâmicas e gráficos.",
-        stat_faster_response: "RESPOSTA A ESTORNO MAIS RÁPIDA",
-        stat_reservations_month: "RESERVAS / MÊS",
-        stat_vehicles_managed: "VEÍCULOS GERENCIADOS",
-        stat_saved_week: "ECONOMIZADAS / SEMANA",
-        section_skills_label: "INVENTARIO.SYS",
-        section_edu_label: "CONQUISTAS_DESBLOQUEADAS",
-        edu_school_short: "FIU — B.S. CS",
-        edu_details: "Previsto Abr 2028 · GPA 3.76/4.00",
-        edu_coursework: "Estruturas de Dados e Algoritmos · POO · Bancos de Dados · Engenharia de Software · Redes · SO",
-        edu_mdc_school: "MDC — A.A. CIÊNCIA DA COMPUTAÇÃO",
-        edu_mdc_details: "Jan — Dez 2024 · GPA 4.00/4.00",
-        edu_mdc_desc: "Associate of Arts em Ciência da Computação no Miami Dade College — base em programação, algoritmos e sistemas antes da transferência para a FIU.",
-        section_certs_label: "CERTIFICAÇÕES",
-        cert_verify: "VERIFICAR ↗",
-        cert_view_all: "VER TODOS ↗",
-        cert_date_aug_2026: "AGO 2026",
-        cert_date_jul_2026: "JUL 2026",
-        cert_date_jun_2026: "JUN 2026",
-        cert_date_apr_2026: "ABR 2026",
-        edu_platzi_title: "20+ CERTIFICADOS DE CURSOS",
-        section_extra_label: "FASE_BONUS: EXTRACURRICULARES",
-        extra_title_ambassador: "EMBAIXADOR DE PESQUISA",
-        extra_period_ambassador: "SET 2026 — PRESENTE",
-        extra_org_ambassador: "Florida International University · Miami, FL",
-        extra_ambassador_desc_1: "▸ Ajudo estudantes da FIU a descobrir e conquistar oportunidades de pesquisa de graduação pelo campus.",
-        section_clubs_label: "CLUBES_E_ORGS",
-        section_contact_label: "ENVIAR_MENSAGEM.EXE",
-        contact_desc: "Estou buscando ativamente estágios em Engenharia de Software, IA e Forward Deployed Engineer. Vamos conversar sobre como posso entregar com o seu time.",
-        contact_name: "Seu Nome",
-        contact_email: "Seu E-mail",
-        contact_message: "Sua Mensagem",
+        skip_link: "Pular para o conteúdo",
+        nav_label: "Seções",
+        nav_work: "Trabalho",
+        nav_exp: "Experiência",
+        nav_about: "Sobre",
+        nav_edu: "Educação",
+        nav_contact: "Contato",
+        nav_links: "Links ↗",
+        nav_resume: "Currículo ↓",
+        lang_label: "Idioma",
+        menu_open: "Abrir menu",
+        menu_close: "Fechar menu",
+        theme_to_light: "Mudar para o tema claro",
+        theme_to_dark: "Mudar para o tema escuro",
+        theme_light: "Tema claro",
+        theme_dark: "Tema escuro",
+
+        hero_eyebrow: "> Jogador 1 · Miami, FL",
+        hero_title: "Engenheiro de IA que entrega sistemas reais para usuários reais.",
+        hero_intro: "Construo apps de IA em produção, ferramentas de visão e infraestrutura de agentes, de copilotos de aula a IoT de cidade inteligente. Aluno de CS na FIU, em Miami.",
+        hero_open: "Disponível para estágios de SWE, IA/ML e Forward Deployed Engineer",
+        scores_label: "Recordes",
+
+        work_eyebrow: "Trabalho",
+        work_title: "Projetos",
+        projects_count: "{n} projetos",
+        tabs_label: "Categorias de projetos",
+        cat_hackathon: "Hackathons",
+        cat_personal: "Pessoais",
+        cat_community: "Open source e clubes",
+        cat_class: "De aula",
+        cat_all: "Todos",
+        link_demo: "Demo ↗",
+        link_code: "Código ↗",
+        link_devpost: "Devpost ↗",
+        link_pr: "Pull request ↗",
+        link_repo: "Repo ↗",
+        thumb_alt: "Captura de {title}",
+
+        exp_eyebrow: "Experiência",
+        exp_title: "Onde já entreguei",
+        job_fiu_when: "Ago 2026 – Presente",
+        job_fiu_title: "Assistente de pesquisa de graduação",
+        job_fiu_1: "Desenvolvo módulos em C# e Unity para um programa de treinamento XR/AR do Departamento de Polícia da FIU, com demo no Apple Vision Pro.",
+        job_fiu_2: "Integrei chamadas a LLMs locais para que o personagem virtual reaja a cada trainee em tempo real.",
+        job_fiu_3: "Criei animações de personagens com o pipeline Mixamo MCP e escrevi logging em Python que alimenta o dashboard de revisão dos instrutores.",
+        job_intern_title: "Estagiário de engenharia de software",
+        job_coral_when: "Mai – Jun 2026",
+        job_coral_1: "Construí em 3 semanas uma prova de conceito de quiosque de cidade inteligente com IA em um Raspberry Pi 5.",
+        job_coral_2: "Programei um frontend Pygame baseado em estados que reproduz os estados do avatar feitos com Gemini Veo (idle, listening, speaking) em tempo real.",
+        job_buo_when: "Jan – Abr 2026",
+        job_buo_1: "Construí o pipeline de dados de refeitórios por trás do app iOS da Buo, disponível na App Store.",
+        job_buo_2: "Projetei as tabelas do banco de dados e usei Mistral AI para normalizar os dados de cardápios coletados.",
+        job_stride_when: "Dez 2025 – Mai 2026",
+        job_stride_title: "Engenheiro de software",
+        job_stride_1: "Único engenheiro: levei cada funcionalidade do requisito à produção em reservas, disponibilidade de frota e estornos.",
+        job_stride_2: "Arquitetei um dashboard de 6 módulos sobre as APIs Rently e HQ Car Rental, economizando 45+ horas de trabalho manual por semana.",
+        job_stride_3: "Desenvolvi o DisputeDefender, que redige contestações de estorno prontas para o banco a partir de contratos em PDF: de 30 minutos para menos de 3.",
+        job_stride_earlier: "Antes: Supervisor de vendas, set 2022 – dez 2025. Redigia à mão as contestações de estorno que depois automatizei.",
+        stat_chargebacks: "estornos mais rápidos",
+        stat_reservations_value: "5.000+",
+        stat_reservations: "reservas / mês",
+        stat_vehicles_value: "1.200+",
+        stat_vehicles: "veículos",
+        stat_saved: "economizadas / semana",
+
+        about_eyebrow: "Sobre",
+        about_title: "Perfil e habilidades",
+        about_1: "Sou engenheiro de IA em Miami e aluno de CS na FIU (GPA 3.76, B.S. previsto abr 2028), após concluir meu A.A. no Miami Dade College com 4.00. Construo sistemas em produção que combinam full-stack com LLMs, visão computacional e IoT.",
+        about_2: "Conquistas recentes: 1º lugar no 305 SummerCodex (ResumeFit), 2º lugar no ShellHacks 2026 (UtiliTies) e MLH Best Use of Tiger Data no SharkByte 2026 (SortArm).",
+        skills_lang_label: "Linguagens",
+        skills_ai_label: "IA",
+        skills_ai: "Gemini · Claude · Gemma · Mistral AI · Hermes · LLMs locais · agentes · visão computacional",
+        skills_web_label: "Web e nuvem",
+        skills_hw_label: "Hardware e XR",
+        skills_speaks_label: "Idiomas",
+        skills_speaks: "Inglês · Espanhol · Português",
+
+        edu_eyebrow: "Educação",
+        edu_title: "Diplomas e certificados",
+        edu_label: "Educação",
+        edu_fiu_degree: "B.S. em Ciência da Computação",
+        edu_fiu_when: "Previsto abr 2028 · GPA 3.76",
+        edu_fiu_courses: "Estruturas de Dados e Algoritmos · POO · Bancos de Dados · Engenharia de Software · Redes · SO",
+        edu_mdc_degree: "A.A. em Ciência da Computação",
+        activities_label: "Atividades",
+        amb_title: "Embaixador de pesquisa",
+        amb_when: "Set 2026 – Presente",
+        amb_desc: "Ajudo estudantes da FIU a descobrir e conquistar oportunidades de pesquisa de graduação pelo campus.",
+        clubs_label: "Clubes:",
+        certs_label: "Certificados",
+        date_aug_2026: "Ago 2026",
+        date_jul_2026: "Jul 2026",
+        date_jun_2026: "Jun 2026",
+        date_apr_2026: "Abr 2026",
+        platzi_title: "20+ certificados de cursos ↗",
+        platzi_topics: "Web · Python · JS",
+
+        contact_eyebrow: "Contato",
+        contact_title: "Vamos conversar",
+        contact_intro: "Busco estágios em Engenharia de Software, IA/ML e Forward Deployed Engineer. Me conte o que você está construindo.",
         contact_or_email: "Ou me envie um e-mail:",
-        btn_send: "▶ ENVIAR MENSAGEM",
-        footer_text: "&copy; 2026 Paul Piotrowski. INSIRA MOEDA PARA REJOGAR."
+        all_links: "Todos os links ↗",
+        form_name: "Nome",
+        form_email: "E-mail",
+        form_message: "Mensagem",
+        ph_name: "Seu nome",
+        ph_email: "voce@empresa.com",
+        ph_message: "No que você está trabalhando?",
+        form_send: "Enviar mensagem",
+        form_sending: "Enviando…",
+        form_sent: "Mensagem enviada. Obrigado!",
+        form_error: "Algo deu errado. Tente por e-mail.",
+        footer_text: "© 2026 Paul Piotrowski · Insira uma moeda para jogar de novo"
     }
 };
 
-let currentLang = 'en';
-let currentCategory = 'all';
+// ---------- State ----------
 
-document.addEventListener('DOMContentLoaded', () => {
-    renderProjects();
-    updateLanguage();
-    setupEventListeners();
-    initScrollAnimations();
-    initStaggerAnimations();
-    initBackToTop();
-    initContactForm();
-    initScrollProgress();
-    initActiveNav();
-});
+const LANGS = ['en', 'es', 'pt'];
+let currentLang = readStored('lang', LANGS) || 'en';
+let currentCategory = 'hackathon';
 
-function setupEventListeners() {
-    document.getElementById('lang-selector').addEventListener('change', (e) => {
-        currentLang = e.target.value;
-        updateLanguage();
-        renderProjects();
-    });
-
-    document.querySelectorAll('.project-filter-btn').forEach(button => {
-        button.addEventListener('click', () => {
-            currentCategory = button.dataset.category;
-            renderProjects();
-        });
-    });
-
-    const mobileBtn = document.getElementById('mobile-menu-button');
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (mobileBtn && mobileMenu) {
-        mobileBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
+function readStored(key, allowed) {
+    try {
+        const value = localStorage.getItem(key);
+        return allowed.includes(value) ? value : null;
+    } catch {
+        return null;
     }
 }
 
-function getFilteredProjects() {
-    return projects.filter(p => {
-        if (currentCategory === 'all') return true;
-        if (currentCategory === 'featured') return p.featured === true;
-        return p.category === currentCategory;
-    });
+function store(key, value) {
+    try { localStorage.setItem(key, value); } catch { /* private mode: keep it for this visit only */ }
 }
 
-// Neon accents for title-card thumbnails. A project picks one with
-// `accent: "pink"`; without it, one is derived from the project id.
-const THUMB_ACCENTS = {
-    yellow: { color: '#ffe600', glow: 'rgba(255, 230, 0, 0.14)' },
-    cyan: { color: '#00e5ff', glow: 'rgba(0, 229, 255, 0.14)' },
-    pink: { color: '#ff2e88', glow: 'rgba(255, 46, 136, 0.16)' },
-    green: { color: '#39ff88', glow: 'rgba(57, 255, 136, 0.14)' }
-};
+const t = () => translations[currentLang];
+
+// A value that is either a plain string or { en, es, pt }.
+function loc(value) {
+    if (value && typeof value === 'object') return value[currentLang] ?? value.en;
+    return value;
+}
 
 function escapeHtml(value) {
     return String(value)
@@ -738,245 +881,294 @@ function escapeHtml(value) {
         .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-function thumbAccent(project) {
-    if (THUMB_ACCENTS[project.accent]) return THUMB_ACCENTS[project.accent];
-    const accents = Object.values(THUMB_ACCENTS);
-    let hash = 0;
-    for (const ch of project.id) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
-    return accents[hash % accents.length];
+// ---------- Boot ----------
+
+document.addEventListener('DOMContentLoaded', () => {
+    initLanguage();
+    initTheme();
+    initTabs();
+    initMenu();
+    initActiveNav();
+    initContactForm();
+    render();
+});
+
+function render() {
+    updateLanguage();
+    renderScores();
+    renderTabs();
+    renderProjects();
+    updateThemeControls();
 }
 
-// variant is 'featured' or 'grid'. Projects without `image` (or whose image
-// fails to load) get a pixel title card instead of a screenshot.
-function thumbHtml(project, variant, forceTitleCard = false) {
-    const title = project.title[currentLang] || project.title.en;
-    if (project.image && !forceTitleCard) {
-        const alt = translations[currentLang].thumb_alt.replace('{title}', () => title);
-        return `<div class="thumb thumb-${variant}">
-            <img src="${escapeHtml(project.image)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async"
-                data-project="${escapeHtml(project.id)}" data-variant="${variant}"
-                onerror="thumbFallback(this)" />
-        </div>`;
+// ---------- Language ----------
+
+function initLanguage() {
+    const select = document.getElementById('lang-selector');
+    if (select) {
+        select.addEventListener('change', (e) => setLanguage(e.target.value));
     }
-    const accent = thumbAccent(project);
-    const tags = project.tags.slice(0, 3).map(escapeHtml).join(' · ');
-    return `<div class="thumb thumb-${variant} thumb-card" style="--accent:${accent.color};--accent-glow:${accent.glow};" aria-hidden="true">
-        <span class="thumb-card-title">${escapeHtml(title)}</span>
-        <span class="thumb-card-tags">&gt; ${tags}</span>
-    </div>`;
+    document.querySelectorAll('[data-lang]').forEach(btn => {
+        btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+    });
 }
 
-// onerror handler for thumbnail images: swap the broken screenshot for the title card.
-function thumbFallback(img) {
-    img.onerror = null;
-    const thumb = img.closest('.thumb');
-    const project = projects.find(p => p.id === img.dataset.project);
-    if (thumb && project) {
-        thumb.outerHTML = thumbHtml(project, img.dataset.variant, true);
-    }
-}
-
-function tagsHtml(tags, compact) {
-    const cls = compact ? 'tag-chip' : 'tag-chip';
-    const style = compact ? 'font-size:13px;padding:3px 8px;' : '';
-    return tags.map(t => `<span class="${cls}" style="${style}">${t}</span>`).join('');
-}
-
-function linksHtml(project, featured) {
-    const t = translations[currentLang];
-    return project.links.map((link, i) => {
-        const sep = i > 0 ? '<span style="color:#4a4a63;margin:0 8px;">·</span>' : '';
-        const label = link.kind === 'demo' ? t.link_demo
-            : (featured ? t.link_code : t.link_details);
-        return `${sep}<a href="${link.url}" target="_blank" rel="noopener noreferrer" style="color:#ffe600;font-size:${featured ? 16 : 15}px;">${label}</a>`;
-    }).join('');
-}
-
-function renderFeaturedCard(project) {
-    const t = translations[currentLang];
-    return `
-        <div class="project-card featured-card arcade-border-lg bg-arcade-panel overflow-hidden stagger-item">
-            ${thumbHtml(project, 'featured')}
-            <div class="featured-body p-6 md:p-8">
-                <div class="flex justify-between items-start gap-4 flex-wrap">
-                    <h3 class="font-pixel text-[14px] md:text-[16px] text-white m-0 leading-relaxed">
-                        ${project.title[currentLang] || project.title.en}
-                    </h3>
-                    <span class="text-arcade-muted text-[15px] shrink-0">${project.year}</span>
-                </div>
-                <p class="text-arcade-soft text-[17px] leading-[1.55] mt-4 mb-5 max-w-[720px]">
-                    ${project.description[currentLang] || project.description.en}
-                </p>
-                <div class="flex flex-wrap gap-2 mb-5">
-                    ${tagsHtml(project.tags, false)}
-                </div>
-                <div>${linksHtml(project, true)}</div>
-            </div>
-        </div>
-    `;
-}
-
-function renderGridCard(project, index) {
-    return `
-        <div class="project-card arcade-border bg-arcade-panel overflow-hidden stagger-item" style="transition-delay:${Math.min(index * 60, 360)}ms;">
-            ${thumbHtml(project, 'grid')}
-            <div class="p-4">
-                <div class="flex justify-between items-start gap-2 mb-2">
-                    <h3 class="font-pixel text-[11px] text-white m-0 leading-relaxed">
-                        ${project.title[currentLang] || project.title.en}
-                    </h3>
-                    <span class="text-arcade-dim text-[13px] shrink-0">${project.year}</span>
-                </div>
-                <p class="text-arcade-muted text-[15px] leading-[1.45] mb-3.5" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">
-                    ${project.description[currentLang] || project.description.en}
-                </p>
-                <div class="flex flex-wrap gap-1.5 mb-3.5">
-                    ${tagsHtml(project.tags, true)}
-                </div>
-                <div>${linksHtml(project, false)}</div>
-            </div>
-        </div>
-    `;
-}
-
-function renderProjects() {
-    const featuredEl = document.getElementById('featured-project');
-    const container = document.getElementById('projects-container');
-    if (!container) return;
-
-    updateFilterButtons();
-
-    const filtered = getFilteredProjects();
-    const featured = filtered.find(p => p.id === 'utilities') || filtered.find(p => p.featured) || filtered[0];
-    const rest = filtered.filter(p => p !== featured);
-
-    if (featuredEl) {
-        featuredEl.innerHTML = featured ? renderFeaturedCard(featured) : '';
-    }
-
-    container.innerHTML = rest.map((p, i) => renderGridCard(p, i)).join('');
-
-    const animateRoot = featuredEl || container;
-    if (isNearViewport(animateRoot)) {
-        if (featuredEl) revealStaggerItems(featuredEl);
-        revealStaggerItems(container);
-    }
+function setLanguage(lang) {
+    if (!LANGS.includes(lang)) return;
+    currentLang = lang;
+    store('lang', lang);
+    render();
 }
 
 function updateLanguage() {
-    const t = translations[currentLang];
+    const strings = t();
+    document.documentElement.lang = currentLang;
 
-    document.querySelectorAll('[data-i18n]').forEach(element => {
-        const key = element.getAttribute('data-i18n');
-        if (!t[key]) return;
-        if (key === 'footer_text') {
-            element.innerHTML = t[key];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const value = strings[el.dataset.i18n];
+        if (value !== undefined) el.textContent = value;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const value = strings[el.dataset.i18nPlaceholder];
+        if (value !== undefined) el.placeholder = value;
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        const value = strings[el.dataset.i18nAria];
+        if (value !== undefined) el.setAttribute('aria-label', value);
+    });
+
+    const select = document.getElementById('lang-selector');
+    if (select) select.value = currentLang;
+    document.querySelectorAll('[data-lang]').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.lang === currentLang));
+    });
+
+    const count = document.getElementById('projects-count');
+    if (count) count.textContent = strings.projects_count.replace('{n}', projects.length);
+
+    const menuBtn = document.getElementById('menu-button');
+    if (menuBtn) {
+        const open = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-label', open ? strings.menu_close : strings.menu_open);
+    }
+}
+
+// ---------- Theme (dark by default; the choice is remembered) ----------
+
+const ICON_SUN = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" /><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1" /></svg>';
+const ICON_MOON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z" /></svg>';
+
+function currentTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+}
+
+function initTheme() {
+    document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const next = currentTheme() === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            store('theme', next);
+            updateThemeControls();
+        });
+    });
+}
+
+function updateThemeControls() {
+    const strings = t();
+    const dark = currentTheme() === 'dark';
+    // Each control shows the theme it switches to.
+    document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
+        btn.setAttribute('aria-label', dark ? strings.theme_to_light : strings.theme_to_dark);
+        if (btn.hasAttribute('data-theme-label')) {
+            btn.innerHTML = (dark ? ICON_SUN : ICON_MOON) + `<span>${escapeHtml(dark ? strings.theme_light : strings.theme_dark)}</span>`;
         } else {
-            element.textContent = t[key];
+            btn.innerHTML = dark ? ICON_SUN : ICON_MOON;
         }
     });
+}
 
-    document.querySelectorAll('[data-i18n-btn]').forEach(element => {
-        const key = element.getAttribute('data-i18n-btn');
-        if (t[key]) element.textContent = t[key];
+// ---------- High scores ----------
+
+function renderScores() {
+    const body = document.getElementById('scores-body');
+    if (!body) return;
+    body.innerHTML = projects.filter(p => p.award).map(p => {
+        const where = [loc(p.event), loc(p.prize)].filter(Boolean).map(escapeHtml).join(' · ');
+        return `<tr>
+            <td><span class="pp-award small">${escapeHtml(loc(p.award))}</span></td>
+            <th scope="row" class="body">${escapeHtml(loc(p.title))}</th>
+            <td class="small pp-muted">${where}</td>
+            <td class="meta">${escapeHtml(p.year)}</td>
+        </tr>`;
+    }).join('');
+}
+
+// ---------- Category tabs ----------
+
+function categoryCount(category) {
+    return category === 'all' ? projects.length : projects.filter(p => p.category === category).length;
+}
+
+function renderTabs() {
+    const list = document.getElementById('project-tabs');
+    if (!list) return;
+    const strings = t();
+    const cats = [...CATEGORIES.filter(c => categoryCount(c) > 0), 'all'];
+    list.innerHTML = cats.map(cat => {
+        const selected = cat === currentCategory;
+        const count = String(categoryCount(cat)).padStart(2, '0');
+        return `<button class="pp-tab label" role="tab" type="button" id="tab-${cat}" data-category="${cat}"
+            aria-selected="${selected}" aria-controls="projects-container" tabindex="${selected ? 0 : -1}">
+            ${escapeHtml(strings['cat_' + cat])}<span class="pp-count meta">${count}</span>
+        </button>`;
+    }).join('');
+    const panel = document.getElementById('projects-container');
+    if (panel) panel.setAttribute('aria-labelledby', `tab-${currentCategory}`);
+}
+
+function initTabs() {
+    const list = document.getElementById('project-tabs');
+    if (!list) return;
+    list.addEventListener('click', (e) => {
+        const tab = e.target.closest('[role="tab"]');
+        if (tab) selectCategory(tab.dataset.category);
     });
-
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
-        const key = element.getAttribute('data-i18n-placeholder');
-        if (t[key]) element.placeholder = t[key];
-    });
-}
-
-function updateFilterButtons() {
-    document.querySelectorAll('.project-filter-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.category === currentCategory);
-    });
-}
-
-function isNearViewport(el) {
-    if (!el) return false;
-    const rect = el.getBoundingClientRect();
-    return rect.top < window.innerHeight + 80;
-}
-
-function revealStaggerItems(root) {
-    root.querySelectorAll('.stagger-item').forEach(item => item.classList.add('visible'));
-}
-
-function initScrollAnimations() {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-    document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
-}
-
-function initStaggerAnimations() {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                revealStaggerItems(entry.target);
-            }
-        });
-    }, { threshold: 0.08 });
-
-    ['#featured-project', '#projects-container'].forEach(sel => {
-        const el = document.querySelector(sel);
-        if (el) observer.observe(el);
-    });
-}
-
-function initBackToTop() {
-    const btn = document.getElementById('back-to-top');
-    if (!btn) return;
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.scrollY > 400 ? '1' : '0';
-        btn.style.pointerEvents = window.scrollY > 400 ? 'auto' : 'none';
-    });
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-}
-
-function initScrollProgress() {
-    const bar = document.getElementById('scroll-progress');
-    if (!bar) return;
-    window.addEventListener('scroll', () => {
-        const doc = document.documentElement;
-        const max = doc.scrollHeight - doc.clientHeight;
-        bar.style.width = max > 0 ? `${(doc.scrollTop / max) * 100}%` : '0%';
+    // Arrow keys, Home and End move between tabs.
+    list.addEventListener('keydown', (e) => {
+        const tabs = [...list.querySelectorAll('[role="tab"]')];
+        const index = tabs.findIndex(tab => tab.dataset.category === currentCategory);
+        let next = null;
+        if (e.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') next = tabs[(index - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (!next) return;
+        e.preventDefault();
+        selectCategory(next.dataset.category);
+        document.getElementById(`tab-${next.dataset.category}`)?.focus();
     });
 }
+
+function selectCategory(category) {
+    currentCategory = category;
+    renderTabs();
+    renderProjects();
+}
+
+// ---------- Project cards ----------
+
+function thumbHtml(project, forceBlank = false) {
+    const title = loc(project.title);
+    if (project.image && !forceBlank) {
+        const alt = t().thumb_alt.replace('{title}', () => title);
+        return `<div class="pp-thumb"><img src="${escapeHtml(project.image)}" alt="${escapeHtml(alt)}"
+            loading="lazy" decoding="async" data-project="${escapeHtml(project.id)}" onerror="thumbFallback(this)"></div>`;
+    }
+    return `<div class="pp-thumb" aria-hidden="true"><div class="pp-thumb-blank"><span class="label">${escapeHtml(title)}</span></div></div>`;
+}
+
+// onerror handler: a screenshot that fails to load becomes the blank state.
+function thumbFallback(img) {
+    img.onerror = null;
+    const project = projects.find(p => p.id === img.dataset.project);
+    const thumb = img.closest('.pp-thumb');
+    if (thumb && project) thumb.outerHTML = thumbHtml(project, true);
+}
+
+function cardHtml(project) {
+    const strings = t();
+    const meta = [loc(project.event), project.year].filter(Boolean).map(escapeHtml).join(' · ');
+    const award = project.award ? `<span class="pp-award small">${escapeHtml(loc(project.award))}</span>` : '';
+    const tags = project.tags.slice(0, 3).map(tag => `<li class="pp-tag meta">${escapeHtml(tag)}</li>`).join('');
+    const links = project.links.map(link =>
+        `<a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(strings['link_' + link.kind])}</a>`
+    ).join('');
+    return `<article class="pp-card">
+        ${thumbHtml(project)}
+        <div class="pp-card-meta meta">${meta}</div>
+        <h3 class="pp-card-title heading">${escapeHtml(loc(project.title))}${award}</h3>
+        <p class="pp-card-desc body">${escapeHtml(loc(project.summary))}</p>
+        <ul class="pp-tags">${tags}</ul>
+        <div class="pp-links small">${links}</div>
+    </article>`;
+}
+
+function renderProjects() {
+    const container = document.getElementById('projects-container');
+    if (!container) return;
+    const list = currentCategory === 'all' ? projects : projects.filter(p => p.category === currentCategory);
+    container.innerHTML = list.map(cardHtml).join('');
+}
+
+// ---------- Mobile menu ----------
+
+function initMenu() {
+    const button = document.getElementById('menu-button');
+    const menu = document.getElementById('mobile-menu');
+    if (!button || !menu) return;
+
+    const setOpen = (open) => {
+        menu.hidden = !open;
+        button.setAttribute('aria-expanded', String(open));
+        button.setAttribute('aria-label', open ? t().menu_close : t().menu_open);
+        button.innerHTML = open
+            ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>'
+            : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" /></svg>';
+    };
+
+    button.addEventListener('click', () => setOpen(menu.hidden));
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !menu.hidden) {
+            setOpen(false);
+            button.focus();
+        }
+    });
+    // Closing the menu when the layout grows past the phone breakpoint.
+    window.matchMedia('(min-width: 861px)').addEventListener('change', (e) => {
+        if (e.matches) setOpen(false);
+    });
+}
+
+// ---------- Active section in the nav ----------
 
 function initActiveNav() {
-    const sections = ['hero', 'about', 'work', 'experience', 'skills', 'education', 'extra', 'contact'];
-    const links = document.querySelectorAll('a.nav-pill[href^="#"]');
+    const ids = ['work', 'experience', 'about', 'contact'];
+    const links = document.querySelectorAll('.pp-nav a[href^="#"]');
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (!entry.isIntersecting) return;
-            const id = entry.target.id;
             links.forEach(link => {
-                link.classList.toggle('nav-link-active', link.getAttribute('href') === `#${id}`);
+                if (link.getAttribute('href') === `#${entry.target.id}`) link.setAttribute('aria-current', 'true');
+                else link.removeAttribute('aria-current');
             });
         });
-    }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
 
-    sections.forEach(id => {
+    ids.forEach(id => {
         const el = document.getElementById(id);
         if (el) observer.observe(el);
     });
 }
+
+// ---------- Contact form (Formspree) ----------
 
 function initContactForm() {
     const form = document.getElementById('contact-form');
     const status = document.getElementById('form-status');
     if (!form) return;
 
+    const show = (key, tone) => {
+        if (!status) return;
+        status.textContent = t()[key];
+        status.className = 'pp-hint small' + (tone ? ` pp-hint-${tone}` : '');
+    };
+
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (status) status.textContent = 'Sending...';
+        const submit = form.querySelector('[type="submit"]');
+        if (submit) submit.disabled = true;
+        show('form_sending');
         try {
             const res = await fetch(form.action, {
                 method: 'POST',
@@ -985,12 +1177,14 @@ function initContactForm() {
             });
             if (res.ok) {
                 form.reset();
-                if (status) status.textContent = 'Message sent. Thanks!';
+                show('form_sent', 'success');
             } else {
-                if (status) status.textContent = 'Something went wrong. Try email instead.';
+                show('form_error', 'danger');
             }
         } catch {
-            if (status) status.textContent = 'Something went wrong. Try email instead.';
+            show('form_error', 'danger');
+        } finally {
+            if (submit) submit.disabled = false;
         }
     });
 }

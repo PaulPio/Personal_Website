@@ -1,869 +1,368 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paul Piotrowski — AI Engineer</title>
+    <meta name="description" content="Paul Piotrowski: AI engineer and CS student at FIU in Miami. Hackathon-winning projects, production AI apps, and experience shipping real systems.">
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👾</text></svg>">
-    <title>Paul Piotrowski — AI Engineer</title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Theme before first paint: dark by default, light if the visitor chose it -->
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        pixel: ['"Press Start 2P"', 'monospace'],
-                        arcade: ['VT323', 'monospace'],
-                    },
-                    colors: {
-                        arcade: {
-                            bg: '#0a0a14',
-                            panel: '#12121e',
-                            panel2: '#1a1a26',
-                            yellow: '#ffe600',
-                            cyan: '#00e5ff',
-                            pink: '#ff2e88',
-                            green: '#39ff88',
-                            muted: '#9a9ab8',
-                            soft: '#c4c4dd',
-                            dim: '#4a4a63',
-                        }
-                    }
-                }
-            }
-        }
+        (function () {
+            var theme = 'dark';
+            try {
+                var stored = localStorage.getItem('theme');
+                if (stored === 'light' || stored === 'dark') theme = stored;
+            } catch (e) {}
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 
     <script>
         window.va = window.va || function () { (window.va.q = window.va.q || []).push(arguments); };
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
-
-    <style>
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            background: #0a0a14;
-            color: #c4c4dd;
-            font-family: 'VT323', monospace;
-        }
-
-        a { text-decoration: none; }
-
-        #scroll-progress {
-            position: fixed;
-            top: 0; left: 0;
-            height: 4px;
-            z-index: 99999;
-            background: linear-gradient(90deg, #ffe600, #ff2e88, #00e5ff);
-            width: 0%;
-            pointer-events: none;
-        }
-
-        @keyframes blink-cursor {
-            0%, 49% { opacity: 1; }
-            50%, 100% { opacity: 0; }
-        }
-        .blink-cursor { animation: blink-cursor 1s steps(1) infinite; }
-
-        .arcade-border {
-            border: 3px solid #000;
-            box-shadow: 5px 5px 0 #000;
-        }
-        .arcade-border-lg {
-            border: 3px solid #000;
-            box-shadow: 6px 6px 0 #000;
-        }
-        .arcade-btn {
-            border: 3px solid #000;
-            box-shadow: 4px 4px 0 #000;
-            transition: transform 0.1s ease, box-shadow 0.1s ease;
-        }
-        .arcade-btn:hover {
-            transform: translate(2px, 2px);
-            box-shadow: 2px 2px 0 #000;
-        }
-        .arcade-btn:active {
-            transform: translate(4px, 4px);
-            box-shadow: 0 0 0 #000;
-        }
-
-        .nav-pill {
-            background: #1a1a26;
-            border: 2px solid #000;
-            color: #00e5ff;
-            font-size: 16px;
-            padding: 6px 14px;
-            font-family: 'VT323', monospace;
-            transition: background 0.15s, color 0.15s;
-        }
-        .nav-pill:hover,
-        .nav-pill.nav-link-active {
-            background: #00e5ff;
-            color: #0a0a14;
-        }
-
-        .social-pill {
-            background: #1a1a26;
-            border: 2px solid #000;
-            color: #9a9ab8;
-            font-size: 14px;
-            padding: 6px 10px;
-            font-family: 'VT323', monospace;
-            transition: background 0.15s, color 0.15s;
-        }
-        .social-pill:hover {
-            background: #ffe600;
-            color: #0a0a14;
-        }
-
-        .section-label {
-            font-family: 'Press Start 2P', monospace;
-            font-size: 14px;
-            color: #ffe600;
-            margin: 0 0 28px;
-        }
-
-        .stat-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 3px;
-            background: #000;
-            border: 3px solid #000;
-        }
-        .stat-cell {
-            background: #12121e;
-            padding: 16px;
-        }
-
-        /* Project thumbnails: every one is a 16:9 "CRT screen" */
-        .thumb {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background: #1a1a26;
-            border-bottom: 3px solid #000;
-            overflow: hidden;
-        }
-        .thumb img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center top;
-            display: block;
-            filter: saturate(0.92) brightness(0.94);
-            transition: transform 0.4s ease, filter 0.4s ease;
-        }
-        /* Scanlines + vignette over the screen */
-        .thumb::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            background:
-                repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 0, rgba(0, 0, 0, 0.1) 1px, transparent 1px, transparent 3px),
-                radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.3) 100%);
-            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-            transition: opacity 0.4s ease;
-        }
-        .project-card:focus-within .thumb img {
-            transform: scale(1.04);
-            filter: none;
-        }
-        .project-card:focus-within .thumb::after { opacity: 0.35; }
-        @media (hover: hover) {
-            .project-card:hover .thumb img {
-                transform: scale(1.04);
-                filter: none;
-            }
-            .project-card:hover .thumb::after { opacity: 0.35; }
-        }
-
-        /* Title card: shown for projects without a screenshot, or when one fails to load */
-        .thumb-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            padding: 20px 24px;
-            text-align: center;
-            background:
-                radial-gradient(ellipse at center, var(--accent-glow) 0%, transparent 70%),
-                linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 16px 16px,
-                linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 16px 16px,
-                #12121e;
-        }
-        .thumb-card-title {
-            font-family: 'Press Start 2P', monospace;
-            font-size: 15px;
-            line-height: 1.6;
-            color: var(--accent);
-            text-shadow: 3px 3px 0 #000;
-            text-transform: uppercase;
-            max-width: 22ch;
-        }
-        .thumb-featured.thumb-card .thumb-card-title { font-size: clamp(16px, 2.2vw, 24px); }
-        .thumb-card-tags {
-            font-family: 'VT323', monospace;
-            font-size: 17px;
-            color: #9a9ab8;
-        }
-
-        /* Featured project: screenshot beside the text on wide screens. Below
-           1280px the text column outgrows a 16:9 screen, so it stays stacked. */
-        @media (min-width: 1280px) {
-            .featured-card {
-                display: grid;
-                grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-            }
-            .featured-card > .thumb {
-                aspect-ratio: auto;
-                border-bottom: 0;
-                border-right: 3px solid #000;
-            }
-            /* Keeps a 16:9 minimum height; the screen grows with a taller text column */
-            .featured-card > .thumb:not(.thumb-card)::before {
-                content: '';
-                display: block;
-                padding-top: 56.25%;
-            }
-            .featured-card > .featured-body { align-self: center; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .thumb img,
-            .thumb::after { transition: none; }
-            .project-card:hover .thumb img,
-            .project-card:focus-within .thumb img { transform: none; }
-        }
-
-        .tag-chip {
-            background: #1a1a26;
-            border: 2px solid #000;
-            color: #00e5ff;
-            font-size: 14px;
-            padding: 5px 12px;
-            font-family: 'VT323', monospace;
-        }
-
-        .skill-primary {
-            background: #ff2e88;
-            color: #0a0a14;
-            font-family: 'Press Start 2P', monospace;
-            font-size: 11px;
-            padding: 12px 16px;
-            border: 2px solid #000;
-            box-shadow: 3px 3px 0 #000;
-        }
-        .skill-secondary {
-            background: #1a1a26;
-            color: #9a9ab8;
-            font-size: 16px;
-            padding: 12px 16px;
-            border: 2px solid #000;
-            font-family: 'VT323', monospace;
-        }
-
-        .filter-btn {
-            background: #1a1a26;
-            border: 2px solid #000;
-            color: #9a9ab8;
-            font-family: 'VT323', monospace;
-            font-size: 16px;
-            padding: 8px 16px;
-            cursor: pointer;
-            transition: background 0.15s, color 0.15s;
-        }
-        .filter-btn:hover { color: #00e5ff; }
-        .filter-btn.active {
-            background: #ffe600;
-            color: #0a0a14;
-            box-shadow: 3px 3px 0 #000;
-        }
-
-        .fade-in-up {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.55s ease-out, transform 0.55s ease-out;
-        }
-        .fade-in-up.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .stagger-item {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.45s ease-out, transform 0.45s ease-out;
-        }
-        .stagger-item.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .arcade-input {
-            width: 100%;
-            background: #1a1a26;
-            border: 3px solid #000;
-            color: #fff;
-            font-family: 'VT323', monospace;
-            font-size: 18px;
-            padding: 12px 16px;
-            outline: none;
-        }
-        .arcade-input:focus {
-            border-color: #00e5ff;
-        }
-        .arcade-input::placeholder { color: #4a4a63; }
-
-        #lang-selector {
-            background: #1a1a26;
-            border: 2px solid #000;
-            color: #00e5ff;
-            font-family: 'VT323', monospace;
-            font-size: 16px;
-            padding: 6px 10px;
-        }
-
-        @media (max-width: 768px) {
-            .stat-grid { grid-template-columns: repeat(2, 1fr); }
-            .section-label { font-size: 11px; line-height: 1.6; }
-            header .brand { font-size: 11px !important; }
-        }
-    </style>
 </head>
 
-<body class="font-arcade bg-arcade-bg text-arcade-soft">
-
-    <div id="scroll-progress"></div>
+<body>
+    <a class="skip-link small" href="#main" data-i18n="skip_link">Skip to content</a>
 
     <!-- Header -->
-    <header class="sticky top-0 z-50 flex flex-wrap justify-between items-center gap-4 px-5 md:px-10 py-5 border-b-[3px] border-black bg-arcade-panel">
-        <a href="#hero" class="brand font-pixel text-[14px] text-arcade-yellow">PAUL_P.EXE</a>
+    <header class="pp-header">
+        <div class="pp-wrap pp-header-inner">
+            <a class="pp-wordmark wordmark" href="#top" aria-label="Paul Piotrowski">PAUL_P<span class="pp-cursor" aria-hidden="true"></span></a>
 
-        <nav class="hidden md:flex flex-wrap gap-3 items-center">
-            <a href="#hero" class="nav-pill" data-i18n="nav_home">HOME</a>
-            <a href="#about" class="nav-pill" data-i18n="nav_about">ABOUT</a>
-            <a href="#work" class="nav-pill" data-i18n="nav_work">WORK</a>
-            <a href="#experience" class="nav-pill" data-i18n="nav_exp">EXP</a>
-            <a href="#skills" class="nav-pill" data-i18n="nav_skills">SKILLS</a>
-            <a href="#education" class="nav-pill" data-i18n="nav_edu">EDU</a>
-            <a href="#extra" class="nav-pill" data-i18n="nav_extra">EXTRA</a>
-            <a href="#contact" class="nav-pill" data-i18n="nav_contact_short">CONTACT</a>
-        </nav>
+            <nav class="pp-nav" data-i18n-aria="nav_label" aria-label="Sections">
+                <a class="label" href="#work" data-i18n="nav_work">Work</a>
+                <a class="label" href="#experience" data-i18n="nav_exp">Experience</a>
+                <a class="label" href="#about" data-i18n="nav_about">About</a>
+                <a class="label" href="#contact" data-i18n="nav_contact">Contact</a>
+            </nav>
 
-        <div class="flex items-center gap-3 flex-wrap justify-end">
-            <div class="hidden sm:flex items-center gap-2">
-                <a href="https://github.com/PaulPio" target="_blank" rel="noopener noreferrer"
-                    class="social-pill" aria-label="GitHub">GITHUB</a>
-                <a href="https://www.linkedin.com/in/paul-pio/" target="_blank" rel="noopener noreferrer"
-                    class="social-pill" aria-label="LinkedIn">LINKEDIN</a>
-                <a href="https://devpost.com/paulrpiotrowski" target="_blank" rel="noopener noreferrer"
-                    class="social-pill" aria-label="Devpost">DEVPOST</a>
-                <a href="/links" class="social-pill" aria-label="All links">LINKS</a>
+            <div class="pp-tools">
+                <a class="pp-btn pp-btn-quiet pp-btn-sm small pp-links-btn" href="/links" data-i18n="nav_links">Links ↗</a>
+                <select id="lang-selector" class="pp-select meta" data-i18n-aria="lang_label" aria-label="Language">
+                    <option value="en">EN</option>
+                    <option value="es">ES</option>
+                    <option value="pt">PT</option>
+                </select>
+                <button class="pp-icon-btn pp-theme" type="button" data-theme-toggle aria-label="Switch to light theme"></button>
+                <a class="pp-btn pp-btn-primary pp-btn-sm small pp-resume" href="Paul_Piotrowski_Resume.pdf" target="_blank" rel="noopener" data-i18n="nav_resume">Résumé ↓</a>
+                <button class="pp-icon-btn pp-menu-btn" type="button" id="menu-button" aria-expanded="false" aria-controls="mobile-menu" data-i18n-aria="menu_open" aria-label="Open menu">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" /></svg>
+                </button>
             </div>
-            <select id="lang-selector" aria-label="Language">
-                <option value="en">EN</option>
-                <option value="es">ES</option>
-                <option value="pt">PT</option>
-            </select>
-            <a href="Paul_Piotrowski_Resume.pdf" target="_blank"
-                class="arcade-btn hidden sm:inline-block bg-arcade-yellow text-arcade-bg font-pixel text-[10px] px-4 py-2.5">
-                ▶ <span data-i18n="nav_resume">RESUME</span>
-            </a>
-            <button id="mobile-menu-btn" class="md:hidden nav-pill" aria-label="Menu">☰</button>
         </div>
 
-        <div id="mobile-menu" class="hidden w-full md:hidden border-t-[3px] border-black pt-4 mt-1">
-            <div class="flex flex-col gap-2">
-                <a href="#hero" class="nav-pill" data-i18n="nav_home">HOME</a>
-                <a href="#about" class="nav-pill" data-i18n="nav_about">ABOUT</a>
-                <a href="#work" class="nav-pill" data-i18n="nav_work">WORK</a>
-                <a href="#experience" class="nav-pill" data-i18n="nav_exp">EXP</a>
-                <a href="#skills" class="nav-pill" data-i18n="nav_skills">SKILLS</a>
-                <a href="#education" class="nav-pill" data-i18n="nav_edu">EDU</a>
-                <a href="#extra" class="nav-pill" data-i18n="nav_extra">EXTRA</a>
-                <a href="#contact" class="nav-pill" data-i18n="nav_contact_short">CONTACT</a>
-                <div class="flex flex-wrap gap-2 pt-2">
-                    <a href="https://github.com/PaulPio" target="_blank" rel="noopener noreferrer" class="social-pill">GITHUB</a>
-                    <a href="https://www.linkedin.com/in/paul-pio/" target="_blank" rel="noopener noreferrer" class="social-pill">LINKEDIN</a>
-                    <a href="https://devpost.com/paulrpiotrowski" target="_blank" rel="noopener noreferrer" class="social-pill">DEVPOST</a>
-                    <a href="/links" class="social-pill">LINKS</a>
+        <div class="pp-menu" id="mobile-menu" hidden>
+            <div class="pp-wrap">
+                <nav class="pp-menu-nav" data-i18n-aria="nav_label" aria-label="Sections">
+                    <a class="title" href="#work" data-i18n="nav_work">Work</a>
+                    <a class="title" href="#experience" data-i18n="nav_exp">Experience</a>
+                    <a class="title" href="#about" data-i18n="nav_about">About</a>
+                    <a class="title" href="#education" data-i18n="nav_edu">Education</a>
+                    <a class="title" href="#contact" data-i18n="nav_contact">Contact</a>
+                </nav>
+                <div class="pp-menu-tools">
+                    <div class="pp-seg" role="group" data-i18n-aria="lang_label" aria-label="Language">
+                        <button type="button" class="meta" data-lang="en" aria-pressed="true">EN</button>
+                        <button type="button" class="meta" data-lang="es" aria-pressed="false">ES</button>
+                        <button type="button" class="meta" data-lang="pt" aria-pressed="false">PT</button>
+                    </div>
+                    <button class="pp-btn small" type="button" data-theme-toggle data-theme-label style="justify-content:flex-start">Light theme</button>
+                    <a class="pp-btn small" href="/links" data-i18n="nav_links">Links ↗</a>
                 </div>
-                <a href="Paul_Piotrowski_Resume.pdf" target="_blank"
-                    class="arcade-btn bg-arcade-yellow text-arcade-bg font-pixel text-[10px] px-4 py-3 text-center">
-                    ▶ <span data-i18n="nav_resume">RESUME</span>
-                </a>
             </div>
         </div>
     </header>
 
-    <main>
+    <main id="main" class="pp-wrap">
         <!-- Hero -->
-        <section id="hero" class="px-5 md:px-10 py-16 md:py-[72px] border-b-[3px] border-black">
-            <p class="text-[18px] text-arcade-cyan m-0 mb-[18px]">
-                &gt; <span data-i18n="hero_insert">INSERT COIN TO CONTINUE</span><span class="blink-cursor">_</span>
-            </p>
-            <h1 class="font-pixel text-[22px] md:text-[30px] leading-[1.6] text-white m-0 max-w-[820px]">
-                <span data-i18n="hero_title_pre">AI ENGINEER WHO SHIPS —</span>
-                <span class="text-arcade-pink" data-i18n="hero_title_highlight">REAL SYSTEMS</span>
-                <span data-i18n="hero_title_post">FOR REAL USERS.</span>
-            </h1>
-            <p class="text-arcade-muted text-[19px] leading-[1.6] mt-[26px] max-w-[640px] m-0" data-i18n="hero_desc">
-                I build production AI apps, vision tools, and agent infrastructure — from lecture copilots to smart-city IoT. Looking for SWE, AI, and Forward Deployed Engineer internships.
-            </p>
-            <div class="flex flex-wrap gap-4 mt-9">
-                <a href="#work"
-                    class="arcade-btn bg-arcade-pink text-white font-pixel text-[11px] px-[22px] py-4"
-                    data-i18n="btn_view_work">▶ VIEW WORK</a>
-                <a href="#contact"
-                    class="arcade-btn bg-arcade-panel text-arcade-cyan font-pixel text-[11px] px-[22px] py-4"
-                    data-i18n="btn_contact">CONTACT</a>
-            </div>
-            <div class="stat-grid mt-[52px] fade-in-up">
-                <div class="stat-cell">
-                    <div class="text-[14px] text-arcade-muted" data-i18n="status_player">PLAYER</div>
-                    <div class="font-pixel text-[12px] text-arcade-green mt-2" data-i18n="status_player_val">ONLINE</div>
-                </div>
-                <div class="stat-cell">
-                    <div class="text-[14px] text-arcade-muted" data-i18n="status_mode">MODE</div>
-                    <div class="font-pixel text-[10px] md:text-[12px] text-arcade-yellow mt-2 leading-relaxed" data-i18n="status_mode_val">SWE_AI_FDE</div>
-                </div>
-                <div class="stat-cell">
-                    <div class="text-[14px] text-arcade-muted" data-i18n="status_map">MAP</div>
-                    <div class="font-pixel text-[12px] text-white mt-2" data-i18n="status_map_val">MIAMI_FL</div>
-                </div>
-                <div class="stat-cell">
-                    <div class="text-[14px] text-arcade-muted" data-i18n="status_class">CLASS</div>
-                    <div class="font-pixel text-[10px] md:text-[12px] text-arcade-cyan mt-2" data-i18n="status_class_val">AI_ENGINEER</div>
-                </div>
+        <section class="hero" id="top">
+            <p class="pp-eyebrow label" data-i18n="hero_eyebrow">&gt; Player 1 · Miami, FL</p>
+            <h1 class="display" data-i18n="hero_title">AI engineer who ships real systems for real users.</h1>
+            <p class="lead pp-muted pp-measure" data-i18n="hero_intro">I build production AI apps, vision tools, and agent infrastructure, from lecture copilots to smart-city IoT. CS student at FIU in Miami.</p>
+            <p class="pp-status small"><span class="pp-dot" aria-hidden="true"></span><span data-i18n="hero_open">Open to SWE, AI/ML and Forward Deployed Engineer internships</span></p>
+            <div class="pp-links small">
+                <a href="https://github.com/PaulPio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://www.linkedin.com/in/paul-pio/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                <a href="https://devpost.com/paulrpiotrowski" target="_blank" rel="noopener noreferrer">Devpost ↗</a>
+                <a href="https://app.joinhandshake.com/profiles/paulpio" target="_blank" rel="noopener noreferrer">Handshake ↗</a>
             </div>
         </section>
 
-        <!-- About + GitHub -->
-        <section id="about" class="px-5 md:px-10 py-16 border-b-[3px] border-black">
-            <p class="section-label fade-in-up">&gt; <span data-i18n="section_about_label">ABOUT.ME</span></p>
-            <div class="arcade-border-lg bg-arcade-panel p-6 md:p-8 max-w-4xl fade-in-up">
-                <p class="text-[18px] leading-[1.6] text-arcade-soft m-0" data-i18n="about_desc_1">
-                    I'm an AI engineer in Miami and a CS student at FIU (GPA 3.76, B.S. expected Apr 2028), after finishing my A.A. at Miami Dade College with a 4.00. I build production systems that combine full-stack software with LLMs, computer vision, and IoT
-                </p>
-                <p class="text-[18px] leading-[1.6] text-arcade-soft mt-4 mb-0" data-i18n="about_desc_2">
-                    I'm looking for Software Engineering, AI/ML, and Forward Deployed Engineer internships. Recent wins include 2nd place at ShellHacks 2026 (UtiliTies) and 1st place at 305 SummerCodex (ResumeFit).
-                </p>
-            </div>
-
-            <div class="mt-12 fade-in-up">
-                <p class="section-label">&gt; <span data-i18n="section_github">GITHUB_ACTIVITY</span></p>
-                <div class="flex flex-col items-center gap-6">
-                    <img class="w-full max-w-2xl arcade-border"
-                        src="https://ghchart.rshah.org/22c55e/PaulPio"
-                        alt="Paul's GitHub Contribution Chart"
-                        onerror="this.style.display='none'" />
-
-                    <div class="flex flex-wrap justify-center gap-4 w-full">
-                        <img class="arcade-border" height="195" width="420"
-                            src="https://github-readme-stats.vercel.app/api?username=PaulPio&show_icons=true&hide_border=true&bg_color=12121e&title_color=39ff88&text_color=c4c4dd&icon_color=00e5ff&rank_icon=github&include_all_commits=true"
-                            alt="Paul's GitHub Stats"
-                            onerror="this.style.display='none'" />
-                        <img class="arcade-border" height="195" width="330"
-                            src="https://github-readme-stats.vercel.app/api/top-langs/?username=PaulPio&layout=compact&hide_border=true&bg_color=12121e&title_color=ffe600&text_color=c4c4dd&langs_count=6"
-                            alt="Top Languages"
-                            onerror="this.style.display='none'" />
-                    </div>
-
-                    <img class="arcade-border max-w-lg w-full"
-                        src="https://streak-stats.demolab.com/?user=PaulPio&hide_border=true&background=12121e&ring=39ff88&fire=ff2e88&currStreakLabel=00e5ff&sideLabels=9a9ab8&currStreakNum=c4c4dd&dates=9a9ab8&sideNums=c4c4dd"
-                        alt="GitHub Streak"
-                        onerror="this.style.display='none'" />
-                </div>
-            </div>
+        <!-- High scores: rendered from projects with an award -->
+        <section class="scores" aria-labelledby="scores-label">
+            <p class="pp-eyebrow label" id="scores-label" data-i18n="scores_label">High scores</p>
+            <table class="scores-table">
+                <tbody id="scores-body"></tbody>
+            </table>
         </section>
 
-        <!-- Work / Projects -->
-        <section id="work" class="px-5 md:px-10 py-16 border-b-[3px] border-black">
-            <p class="section-label fade-in-up">&gt; <span data-i18n="section_projects_label">LOAD_PROJECTS.DAT</span></p>
-
-            <div class="flex flex-wrap gap-3 mb-8 fade-in-up">
-                <button class="project-filter-btn filter-btn" data-category="all" data-i18n-btn="filter_all">ALL</button>
-                <button class="project-filter-btn filter-btn" data-category="featured" data-i18n-btn="filter_featured">FEATURED</button>
-                <button class="project-filter-btn filter-btn" data-category="personal" data-i18n-btn="filter_personal">PERSONAL</button>
-                <button class="project-filter-btn filter-btn" data-category="school" data-i18n-btn="filter_school">SCHOOL</button>
+        <!-- Work -->
+        <section class="pp-section" id="work">
+            <div class="pp-section-head">
+                <div>
+                    <p class="pp-eyebrow label" data-i18n="work_eyebrow">Work</p>
+                    <h2 class="title" data-i18n="work_title">Projects</h2>
+                </div>
+                <span class="pp-section-aside meta" id="projects-count"></span>
             </div>
-
-            <div id="featured-project" class="mb-6"></div>
-            <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            <div class="pp-tabs" role="tablist" id="project-tabs" data-i18n-aria="tabs_label" aria-label="Project categories"></div>
+            <div class="pp-grid" id="projects-container" role="tabpanel"></div>
         </section>
 
         <!-- Experience -->
-        <section id="experience" class="px-5 md:px-10 py-16 border-b-[3px] border-black">
-            <p class="section-label fade-in-up">&gt; <span data-i18n="section_exp_fiu_label">LEVEL_01: FIU_RESEARCH</span></p>
-
-            <div class="fade-in-up">
-                <div class="flex justify-between items-baseline flex-wrap gap-2">
-                    <h3 class="font-pixel text-[15px] text-white m-0" data-i18n="job_title_fiu">UNDERGRADUATE RESEARCH ASSISTANT</h3>
-                    <span class="text-arcade-muted text-[16px]" data-i18n="job_period_fiu">AUG 2026 — PRESENT</span>
-                </div>
-                <ul class="mt-5 space-y-3 text-[17px] text-arcade-soft list-none pl-0 max-w-[800px]">
-                    <li data-i18n="job_fiu_desc_1">▸ Develop C# and Unity modules for an XR/AR training program built for the FIU Police Department, taking features from requirement through testing and demo on the Apple Vision Pro.</li>
-                    <li data-i18n="job_fiu_desc_2">▸ Created character animations in Unity through the Mixamo MCP pipeline, expanding the trainee scenarios the simulation supports.</li>
-                    <li data-i18n="job_fiu_desc_3">▸ Integrated local LLM calls into the XR/AR simulation so the virtual character reacts to each trainee in real time.</li>
-                    <li data-i18n="job_fiu_desc_4">▸ Wrote Python logging scripts that capture structured training session data and improved the trainer review dashboard.</li>
-                </ul>
-                <div class="flex flex-wrap gap-2 mt-5">
-                    <span class="tag-chip">C#</span>
-                    <span class="tag-chip">Unity</span>
-                    <span class="tag-chip">Mixamo MCP</span>
-                    <span class="tag-chip">Local LLMs</span>
-                    <span class="tag-chip">Python</span>
-                    <span class="tag-chip">Apple Vision Pro</span>
-                    <span class="tag-chip">XR/AR</span>
+        <section class="pp-section" id="experience">
+            <div class="pp-section-head">
+                <div>
+                    <p class="pp-eyebrow label" data-i18n="exp_eyebrow">Experience</p>
+                    <h2 class="title" data-i18n="exp_title">Where I've shipped</h2>
                 </div>
             </div>
 
-            <div class="mt-14 fade-in-up">
-                <p class="section-label">&gt; <span data-i18n="section_exp_coral_label">LEVEL_02: CITY_OF_CORAL_GABLES</span></p>
-                <div class="flex justify-between items-baseline flex-wrap gap-2">
-                    <h3 class="font-pixel text-[15px] text-white m-0" data-i18n="job_title_coral">SOFTWARE ENGINEER INTERN</h3>
-                    <span class="text-arcade-muted text-[16px]" data-i18n="job_period_coral">MAY — JUN 2026</span>
+            <article class="pp-exp">
+                <p class="pp-exp-when meta" data-i18n="job_fiu_when">Aug 2026 – Present</p>
+                <div>
+                    <h3 class="heading" data-i18n="job_fiu_title">Undergraduate Research Assistant</h3>
+                    <p class="pp-exp-org small">Florida International University</p>
+                    <ul class="pp-bullets body">
+                        <li data-i18n="job_fiu_1">Build C# and Unity modules for an XR/AR training program for the FIU Police Department, demoed on Apple Vision Pro.</li>
+                        <li data-i18n="job_fiu_2">Integrated local LLM calls so the virtual character reacts to each trainee in real time.</li>
+                        <li data-i18n="job_fiu_3">Created character animations through the Mixamo MCP pipeline and wrote Python logging that feeds the trainer review dashboard.</li>
+                    </ul>
+                    <p class="pp-exp-stack meta">C# · Unity · Mixamo MCP · Local LLMs · Python · Apple Vision Pro</p>
                 </div>
-                <ul class="mt-5 space-y-3 text-[17px] text-arcade-soft list-none pl-0 max-w-[800px]">
-                    <li data-i18n="job_coral_desc_1">▸ Engineered an AI-powered smart city kiosk proof of concept on a Raspberry Pi 5 in 3 weeks, turning raw hardware into a functional interactive IoT installation for the city.</li>
-                    <li data-i18n="job_coral_desc_2">▸ Programmed a state-driven Pygame frontend to manage the AI avatar's lifecycle, triggering Gemini Veo-generated video states (Idle, Listening, Speaking) in real time.</li>
-                </ul>
-                <div class="flex flex-wrap gap-2 mt-5">
-                    <span class="tag-chip">Python</span>
-                    <span class="tag-chip">Gemini Veo</span>
-                    <span class="tag-chip">Pygame</span>
-                    <span class="tag-chip">OpenCV</span>
-                    <span class="tag-chip">Playwright</span>
-                    <span class="tag-chip">Raspberry Pi</span>
-                </div>
-            </div>
+            </article>
 
-            <div class="mt-14 fade-in-up">
-                <p class="section-label">&gt; <span data-i18n="section_exp_label">LEVEL_03: STRIDE_RENT_A_CAR</span></p>
-                <div class="flex justify-between items-baseline flex-wrap gap-2">
-                    <h3 class="font-pixel text-[15px] text-white m-0" data-i18n="job_title_stride">SOFTWARE ENGINEER</h3>
-                    <span class="text-arcade-muted text-[16px]" data-i18n="job_period_stride">DEC 2025 — MAY 2026</span>
+            <article class="pp-exp">
+                <p class="pp-exp-when meta" data-i18n="job_coral_when">May – Jun 2026</p>
+                <div>
+                    <h3 class="heading" data-i18n="job_intern_title">Software Engineer Intern</h3>
+                    <p class="pp-exp-org small">City of Coral Gables</p>
+                    <ul class="pp-bullets body">
+                        <li data-i18n="job_coral_1">Built an AI smart-city kiosk proof of concept on a Raspberry Pi 5 in 3 weeks.</li>
+                        <li data-i18n="job_coral_2">Programmed a state-driven Pygame frontend that plays Gemini Veo avatar states (idle, listening, speaking) in real time.</li>
+                    </ul>
+                    <p class="pp-exp-stack meta">Python · Gemini Veo · Pygame · OpenCV · Playwright · Raspberry Pi</p>
                 </div>
-                <div class="stat-grid mt-7">
-                    <div class="stat-cell">
-                        <div class="font-pixel text-[18px] md:text-[20px] text-arcade-green">90%</div>
-                        <div class="text-[13px] text-arcade-muted mt-2" data-i18n="stat_faster_response">FASTER CHARGEBACK RESPONSE</div>
-                    </div>
-                    <div class="stat-cell">
-                        <div class="font-pixel text-[18px] md:text-[20px] text-arcade-yellow">5,000+</div>
-                        <div class="text-[13px] text-arcade-muted mt-2" data-i18n="stat_reservations_month">RESERVATIONS / MO</div>
-                    </div>
-                    <div class="stat-cell">
-                        <div class="font-pixel text-[18px] md:text-[20px] text-arcade-cyan">1,200+</div>
-                        <div class="text-[13px] text-arcade-muted mt-2" data-i18n="stat_vehicles_managed">VEHICLES MANAGED</div>
-                    </div>
-                    <div class="stat-cell">
-                        <div class="font-pixel text-[18px] md:text-[20px] text-arcade-pink">45h</div>
-                        <div class="text-[13px] text-arcade-muted mt-2" data-i18n="stat_saved_week">SAVED / WEEK</div>
-                    </div>
-                </div>
-                <ul class="mt-6 space-y-3 text-[17px] text-arcade-soft list-none pl-0 max-w-[800px]">
-                    <li data-i18n="job_stride_desc_1">▸ Architected a 6-module enterprise dashboard integrating the Rently and HQ Car Rental APIs to manage 1,200+ vehicles and 5,000 monthly reservations, saving 45+ hours of manual work weekly.</li>
-                    <li data-i18n="job_stride_desc_2">▸ Developed DisputeDefender, an AI tool that extracts rental agreement data from PDFs and generates bank-ready rebuttal letters, cutting chargeback response time 90% — from 30 minutes to under 3.</li>
-                    <li data-i18n="job_stride_desc_3">▸ Shipped every feature from requirement to production as the sole engineer across reservations, fleet availability, and chargeback systems.</li>
-                </ul>
-                <div class="flex flex-wrap gap-2 mt-5">
-                    <span class="tag-chip">React</span>
-                    <span class="tag-chip">TypeScript</span>
-                    <span class="tag-chip">Tailwind CSS</span>
-                    <span class="tag-chip">Supabase</span>
-                    <span class="tag-chip">Rently API</span>
-                    <span class="tag-chip">HQ Car Rental API</span>
-                    <span class="tag-chip">Vercel</span>
-                </div>
+            </article>
 
-                <div class="flex justify-between items-baseline flex-wrap gap-2 mt-10">
-                    <h3 class="font-pixel text-[13px] text-white m-0" data-i18n="job_title_stride_sales">SALES SUPERVISOR</h3>
-                    <span class="text-arcade-muted text-[16px]" data-i18n="job_period_stride_sales">SEP 2022 — DEC 2025</span>
+            <article class="pp-exp">
+                <p class="pp-exp-when meta" data-i18n="job_buo_when">Jan – Apr 2026</p>
+                <div>
+                    <h3 class="heading" data-i18n="job_intern_title">Software Engineer Intern</h3>
+                    <p class="pp-exp-org small">Buo</p>
+                    <ul class="pp-bullets body">
+                        <li data-i18n="job_buo_1">Built the core dining-hall data pipeline behind Buo's iOS app, live on the App Store.</li>
+                        <li data-i18n="job_buo_2">Designed the database tables and used Mistral AI to normalize scraped meal data.</li>
+                    </ul>
+                    <p class="pp-exp-stack meta">JavaScript · Puppeteer · Playwright · Mistral AI</p>
                 </div>
-                <ul class="mt-5 space-y-3 text-[17px] text-arcade-soft list-none pl-0 max-w-[800px]">
-                    <li data-i18n="job_stride_sales_desc_1">▸ Supervised sales staff while processing customer reservations and resolving complaints for a fleet of 1,200+ vehicles.</li>
-                    <li data-i18n="job_stride_sales_desc_2">▸ Coordinated rental car damage claims with insurance companies and wrote chargeback rebuttal letters for banks — the manual process I later automated with DisputeDefender.</li>
-                    <li data-i18n="job_stride_sales_desc_3">▸ Compiled monthly sales and insurance reports in Excel using VLOOKUP, Power Query, pivot tables, and charts.</li>
-                </ul>
-                <div class="flex flex-wrap gap-2 mt-5">
-                    <span class="tag-chip">Team Leadership</span>
-                    <span class="tag-chip">Customer Service</span>
-                    <span class="tag-chip">Excel</span>
-                </div>
-            </div>
+            </article>
 
-            <div class="mt-14 fade-in-up">
-                <p class="section-label">&gt; <span data-i18n="section_exp_buo_label">LEVEL_04: BUO</span></p>
-                <div class="flex justify-between items-baseline flex-wrap gap-2">
-                    <h3 class="font-pixel text-[15px] text-white m-0" data-i18n="job_title_buo">SOFTWARE ENGINEER INTERN</h3>
-                    <span class="text-arcade-muted text-[16px]" data-i18n="job_period_buo">JAN 2026 — APR 2026</span>
+            <article class="pp-exp">
+                <p class="pp-exp-when meta" data-i18n="job_stride_when">Dec 2025 – May 2026</p>
+                <div>
+                    <h3 class="heading" data-i18n="job_stride_title">Software Engineer</h3>
+                    <p class="pp-exp-org small">Stride Rent A Car</p>
+                    <ul class="pp-bullets body">
+                        <li data-i18n="job_stride_1">Sole engineer: shipped every feature from requirement to production across reservations, fleet availability and chargebacks.</li>
+                        <li data-i18n="job_stride_2">Architected a 6-module dashboard on the Rently and HQ Car Rental APIs, saving 45+ hours of manual work a week.</li>
+                        <li data-i18n="job_stride_3">Built DisputeDefender, which drafts bank-ready chargeback rebuttals from rental PDFs: 30 minutes down to under 3.</li>
+                    </ul>
+                    <div class="pp-stats">
+                        <div class="pp-stat"><span class="heading">90%</span><span class="pp-stat-label meta" data-i18n="stat_chargebacks">faster chargebacks</span></div>
+                        <div class="pp-stat"><span class="heading" data-i18n="stat_reservations_value">5,000+</span><span class="pp-stat-label meta" data-i18n="stat_reservations">reservations / mo</span></div>
+                        <div class="pp-stat"><span class="heading" data-i18n="stat_vehicles_value">1,200+</span><span class="pp-stat-label meta" data-i18n="stat_vehicles">vehicles</span></div>
+                        <div class="pp-stat"><span class="heading">45h</span><span class="pp-stat-label meta" data-i18n="stat_saved">saved / week</span></div>
+                    </div>
+                    <p class="pp-exp-stack meta">React · TypeScript · Tailwind CSS · Supabase · Rently API · HQ Car Rental API · Vercel</p>
+                    <p class="pp-exp-earlier small" data-i18n="job_stride_earlier">Earlier: Sales Supervisor, Sep 2022 – Dec 2025. I wrote the chargeback rebuttals by hand that I later automated.</p>
                 </div>
-                <ul class="mt-5 space-y-3 text-[17px] text-arcade-soft list-none pl-0 max-w-[800px]">
-                    <li data-i18n="job_buo_desc_1">▸ Built the core dining hall data pipeline powering Buo's iOS app (live on the App Store).</li>
-                    <li data-i18n="job_buo_desc_2">▸ Designed database tables and integrated Mistral AI to normalize scraped meal data.</li>
-                </ul>
-                <div class="flex flex-wrap gap-2 mt-5">
-                    <span class="tag-chip">JavaScript</span>
-                    <span class="tag-chip">Puppeteer</span>
-                    <span class="tag-chip">Playwright</span>
-                    <span class="tag-chip">Mistral AI</span>
-                </div>
-            </div>
+            </article>
         </section>
 
-        <!-- Skills -->
-        <section id="skills" class="px-5 md:px-10 py-16 border-b-[3px] border-black">
-            <p class="section-label fade-in-up">&gt; <span data-i18n="section_skills_label">INVENTORY.SYS</span></p>
-            <div class="flex flex-wrap gap-2.5 fade-in-up">
-                <span class="skill-primary">TYPESCRIPT</span>
-                <span class="skill-primary">PYTHON</span>
-                <span class="skill-primary">REACT 19</span>
-                <span class="skill-primary">NEXT.JS</span>
-                <span class="skill-primary">GEMINI</span>
-                <span class="skill-primary">CLAUDE</span>
-                <span class="skill-primary">C# / UNITY</span>
-                <span class="skill-secondary">JavaScript</span>
-                <span class="skill-secondary">Java</span>
-                <span class="skill-secondary">C++</span>
-                <span class="skill-secondary">Tailwind CSS</span>
-                <span class="skill-secondary">Vite</span>
-                <span class="skill-secondary">Node.js</span>
-                <span class="skill-secondary">FastAPI</span>
-                <span class="skill-secondary">REST APIs</span>
-                <span class="skill-secondary">Supabase</span>
-                <span class="skill-secondary">MongoDB Atlas</span>
-                <span class="skill-secondary">Gemma</span>
-                <span class="skill-secondary">Mistral AI</span>
-                <span class="skill-secondary">Hermes</span>
-                <span class="skill-secondary">GitHub Actions</span>
-                <span class="skill-secondary">Vercel</span>
-                <span class="skill-secondary">Railway</span>
-                <span class="skill-secondary">Docker</span>
-                <span class="skill-secondary">Puppeteer / Playwright</span>
-                <span class="skill-secondary">Git</span>
-                <span class="skill-secondary">GitLab</span>
-                <span class="skill-secondary">XR / AR (Apple Vision Pro)</span>
-                <span class="skill-secondary">Local LLMs</span>
-                <span class="skill-secondary">Excel (Power Query, Pivot Tables)</span>
-                <span class="skill-secondary">AI Agents</span>
-                <span class="skill-secondary">Computer Vision</span>
-                <span class="skill-secondary">Edge / IoT</span>
-                <span class="skill-secondary">Production Shipping</span>
-                <span class="skill-secondary">Open Source</span>
-                <span class="skill-secondary">Forward Deployed</span>
-                <span class="skill-secondary">Bilingual EN / ES</span>
-                <span class="skill-secondary">Portuguese</span>
-                <span class="skill-secondary">Miami, FL</span>
-                <span class="skill-secondary">Team Leadership</span>
-            </div>
-        </section>
-
-        <!-- Education -->
-        <section id="education" class="px-5 md:px-10 py-16 border-b-[3px] border-black">
-            <p class="section-label fade-in-up">&gt; <span data-i18n="section_edu_label">ACHIEVEMENTS_UNLOCKED</span></p>
-
-            <div class="arcade-border bg-arcade-panel p-6 fade-in-up">
-                <h3 class="font-pixel text-[14px] text-white m-0" data-i18n="edu_school_short">FIU — B.S. CS</h3>
-                <p class="text-arcade-muted text-[16px] mt-2.5 mb-0" data-i18n="edu_details">Expected Apr 2028 · GPA 3.76/4.00</p>
-                <p class="text-arcade-soft text-[15px] mt-3 mb-0 max-w-xl" data-i18n="edu_coursework">
-                    Data Structures &amp; Algorithms · OOP · Database Systems · Software Engineering · Networks · OS
-                </p>
-            </div>
-
-            <div class="arcade-border bg-arcade-panel p-6 mt-6 fade-in-up">
-                <h3 class="font-pixel text-[14px] text-white m-0" data-i18n="edu_mdc_school">MDC — A.A. COMPUTER SCIENCE</h3>
-                <p class="text-arcade-muted text-[16px] mt-2.5 mb-0" data-i18n="edu_mdc_details">Jan — Dec 2024 · GPA 4.00/4.00</p>
-                <p class="text-arcade-soft text-[15px] mt-3 mb-0 max-w-xl" data-i18n="edu_mdc_desc">
-                    Associate of Arts in Computer Science at Miami Dade College — foundation in programming, algorithms, and systems before transferring to FIU.
-                </p>
-            </div>
-
-            <div class="mt-12 fade-in-up">
-                <p class="section-label">&gt; <span data-i18n="section_certs_label">CERTIFICATIONS</span></p>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div class="arcade-border bg-arcade-panel p-6 flex flex-col">
-                        <div class="flex justify-between items-baseline flex-wrap gap-2">
-                            <span class="text-arcade-cyan text-[16px]">CODEPATH</span>
-                            <span class="text-arcade-muted text-[16px]" data-i18n="cert_date_aug_2026">AUG 2026</span>
-                        </div>
-                        <h3 class="font-pixel text-[12px] text-white mt-3 mb-0 leading-relaxed">AI OPEN SOURCE CAPSTONE</h3>
-                        <div class="flex flex-wrap gap-2 mt-4">
-                            <span class="tag-chip">Open Source</span>
-                            <span class="tag-chip">TypeScript</span>
-                        </div>
-                        <a href="https://certificates.codepath.org/1b3de48f-2834-4218-ae28-1791a5874bb7.pdf" target="_blank" rel="noopener noreferrer"
-                            class="mt-auto pt-4 text-[16px] text-arcade-cyan hover:text-arcade-yellow"
-                            data-i18n="cert_verify">VERIFY ↗</a>
-                    </div>
-
-                    <div class="arcade-border bg-arcade-panel p-6 flex flex-col">
-                        <div class="flex justify-between items-baseline flex-wrap gap-2">
-                            <span class="text-arcade-cyan text-[16px]">ANTHROPIC</span>
-                            <span class="text-arcade-muted text-[16px]" data-i18n="cert_date_jul_2026">JUL 2026</span>
-                        </div>
-                        <h3 class="font-pixel text-[12px] text-white mt-3 mb-0 leading-relaxed">AI FLUENCY: FRAMEWORKS &amp; FOUNDATIONS</h3>
-                        <div class="flex flex-wrap gap-2 mt-4">
-                            <span class="tag-chip">Claude</span>
-                            <span class="tag-chip">AI Fluency</span>
-                        </div>
-                        <a href="https://verify.skilljar.com/c/asa2ot3frpqs" target="_blank" rel="noopener noreferrer"
-                            class="mt-auto pt-4 text-[16px] text-arcade-cyan hover:text-arcade-yellow"
-                            data-i18n="cert_verify">VERIFY ↗</a>
-                    </div>
-
-                    <div class="arcade-border bg-arcade-panel p-6 flex flex-col">
-                        <div class="flex justify-between items-baseline flex-wrap gap-2">
-                            <span class="text-arcade-cyan text-[16px]">ANTHROPIC</span>
-                            <span class="text-arcade-muted text-[16px]" data-i18n="cert_date_jun_2026">JUN 2026</span>
-                        </div>
-                        <h3 class="font-pixel text-[12px] text-white mt-3 mb-0 leading-relaxed">CLAUDE 101</h3>
-                        <div class="flex flex-wrap gap-2 mt-4">
-                            <span class="tag-chip">Claude</span>
-                            <span class="tag-chip">AI</span>
-                        </div>
-                        <a href="https://verify.skilljar.com/c/8xoggtm6smr5" target="_blank" rel="noopener noreferrer"
-                            class="mt-auto pt-4 text-[16px] text-arcade-cyan hover:text-arcade-yellow"
-                            data-i18n="cert_verify">VERIFY ↗</a>
-                    </div>
-
-                    <div class="arcade-border bg-arcade-panel p-6 flex flex-col">
-                        <div class="flex justify-between items-baseline flex-wrap gap-2">
-                            <span class="text-arcade-cyan text-[16px]">CODEPATH</span>
-                            <span class="text-arcade-muted text-[16px]" data-i18n="cert_date_apr_2026">APR 2026</span>
-                        </div>
-                        <h3 class="font-pixel text-[12px] text-white mt-3 mb-0 leading-relaxed">TECHNICAL INTERVIEW PREP (TIP102)</h3>
-                        <div class="flex flex-wrap gap-2 mt-4">
-                            <span class="tag-chip">Python</span>
-                            <span class="tag-chip">Data Structures</span>
-                        </div>
-                        <a href="https://certificates.codepath.org/5c2754f0-0d51-4d77-9e7d-0123ee502f33.pdf" target="_blank" rel="noopener noreferrer"
-                            class="mt-auto pt-4 text-[16px] text-arcade-cyan hover:text-arcade-yellow"
-                            data-i18n="cert_verify">VERIFY ↗</a>
-                    </div>
-
-                    <div class="arcade-border bg-arcade-panel p-6 flex flex-col">
-                        <div class="flex justify-between items-baseline flex-wrap gap-2">
-                            <span class="text-arcade-cyan text-[16px]">HACKERRANK</span>
-                            <span class="text-arcade-muted text-[16px]" data-i18n="cert_date_apr_2026">APR 2026</span>
-                        </div>
-                        <h3 class="font-pixel text-[12px] text-white mt-3 mb-0 leading-relaxed">PYTHON (BASIC)</h3>
-                        <div class="flex flex-wrap gap-2 mt-4">
-                            <span class="tag-chip">Python</span>
-                        </div>
-                        <a href="https://www.hackerrank.com/certificates/5b2170a321f4" target="_blank" rel="noopener noreferrer"
-                            class="mt-auto pt-4 text-[16px] text-arcade-cyan hover:text-arcade-yellow"
-                            data-i18n="cert_verify">VERIFY ↗</a>
-                    </div>
-
-                    <div class="arcade-border bg-arcade-panel p-6 flex flex-col">
-                        <div class="flex justify-between items-baseline flex-wrap gap-2">
-                            <span class="text-arcade-cyan text-[16px]">PLATZI</span>
-                        </div>
-                        <h3 class="font-pixel text-[12px] text-white mt-3 mb-0 leading-relaxed" data-i18n="edu_platzi_title">20+ COURSE CERTIFICATES</h3>
-                        <div class="flex flex-wrap gap-2 mt-4">
-                            <span class="tag-chip">Web Development</span>
-                            <span class="tag-chip">Python</span>
-                            <span class="tag-chip">JavaScript</span>
-                        </div>
-                        <a href="https://platzi.com/p/paulpio/" target="_blank" rel="noopener noreferrer"
-                            class="mt-auto pt-4 text-[16px] text-arcade-cyan hover:text-arcade-yellow"
-                            data-i18n="cert_view_all">VIEW ALL ↗</a>
-                    </div>
+        <!-- About -->
+        <section class="pp-section" id="about">
+            <div class="pp-section-head">
+                <div>
+                    <p class="pp-eyebrow label" data-i18n="about_eyebrow">About</p>
+                    <h2 class="title" data-i18n="about_title">Background and skills</h2>
                 </div>
             </div>
+            <div class="about-text pp-measure">
+                <p class="lead" data-i18n="about_1">I'm an AI engineer in Miami and a CS student at FIU (GPA 3.76, B.S. expected Apr 2028), after finishing my A.A. at Miami Dade College with a 4.00. I build production systems that combine full-stack software with LLMs, computer vision, and IoT.</p>
+                <p class="body pp-muted" data-i18n="about_2">Recent wins: 1st place at 305 SummerCodex (ResumeFit), 2nd place at ShellHacks 2026 (UtiliTies), and MLH Best Use of Tiger Data at SharkByte 2026 (SortArm).</p>
+            </div>
+            <dl class="pp-skills">
+                <dt class="label" data-i18n="skills_lang_label">Languages</dt>
+                <dd class="body">TypeScript · Python · JavaScript · Java · C# · C++</dd>
+                <dt class="label" data-i18n="skills_ai_label">AI</dt>
+                <dd class="body" data-i18n="skills_ai">Gemini · Claude · Gemma · Mistral AI · Hermes · local LLMs · agents · computer vision</dd>
+                <dt class="label" data-i18n="skills_web_label">Web &amp; cloud</dt>
+                <dd class="body">React 19 · Next.js · Node.js · FastAPI · REST APIs · Supabase · MongoDB Atlas · Tailwind CSS · Vite · Docker · Vercel · Railway · GitHub Actions · Git · GitLab</dd>
+                <dt class="label" data-i18n="skills_hw_label">Hardware &amp; XR</dt>
+                <dd class="body">Unity · Apple Vision Pro · Raspberry Pi · ESP32 · Puppeteer / Playwright</dd>
+                <dt class="label" data-i18n="skills_speaks_label">Speaks</dt>
+                <dd class="body" data-i18n="skills_speaks">English · Spanish · Portuguese</dd>
+            </dl>
         </section>
 
-        <!-- Extracurricular -->
-        <section id="extra" class="px-5 md:px-10 py-16 border-b-[3px] border-black">
-            <p class="section-label fade-in-up">&gt; <span data-i18n="section_extra_label">BONUS_STAGE: EXTRACURRICULAR</span></p>
-
-            <div class="fade-in-up">
-                <div class="flex justify-between items-baseline flex-wrap gap-2">
-                    <h3 class="font-pixel text-[15px] text-white m-0" data-i18n="extra_title_ambassador">RESEARCH AMBASSADOR</h3>
-                    <span class="text-arcade-muted text-[16px]" data-i18n="extra_period_ambassador">SEP 2026 — PRESENT</span>
+        <!-- Education, certificates, activities -->
+        <section class="pp-section" id="education">
+            <div class="pp-section-head">
+                <div>
+                    <p class="pp-eyebrow label" data-i18n="edu_eyebrow">Education</p>
+                    <h2 class="title" data-i18n="edu_title">Degrees and certificates</h2>
                 </div>
-                <p class="text-arcade-muted text-[16px] mt-2.5 mb-0" data-i18n="extra_org_ambassador">Florida International University · Miami, FL</p>
-                <ul class="mt-5 space-y-3 text-[17px] text-arcade-soft list-none pl-0 max-w-[800px]">
-                    <li data-i18n="extra_ambassador_desc_1">▸ Help FIU students discover and pursue undergraduate research opportunities across campus.</li>
-                </ul>
             </div>
+            <div class="pp-two">
+                <div>
+                    <p class="pp-eyebrow label" data-i18n="edu_label">Education</p>
+                    <ul class="pp-creds">
+                        <li class="pp-cred">
+                            <div>
+                                <div class="pp-cred-name body" data-i18n="edu_fiu_degree">B.S. Computer Science</div>
+                                <div class="pp-cred-from small">Florida International University</div>
+                            </div>
+                            <div class="pp-cred-when meta" data-i18n="edu_fiu_when">Exp. Apr 2028 · GPA 3.76</div>
+                            <div class="pp-cred-note small" data-i18n="edu_fiu_courses">Data Structures &amp; Algorithms · OOP · Database Systems · Software Engineering · Networks · OS</div>
+                        </li>
+                        <li class="pp-cred">
+                            <div>
+                                <div class="pp-cred-name body" data-i18n="edu_mdc_degree">A.A. Computer Science</div>
+                                <div class="pp-cred-from small">Miami Dade College</div>
+                            </div>
+                            <div class="pp-cred-when meta">2024 · GPA 4.00</div>
+                        </li>
+                    </ul>
 
-            <div class="mt-12 fade-in-up">
-                <p class="section-label">&gt; <span data-i18n="section_clubs_label">CLUBS_AND_ORGS</span></p>
-                <div class="flex flex-wrap gap-2.5">
-                    <span class="tag-chip">INIT</span>
-                    <span class="tag-chip">Google Developer Group</span>
-                    <span class="tag-chip">SHPE</span>
-                    <span class="tag-chip">IEEE</span>
-                    <span class="tag-chip">Code Crunch</span>
-                    <span class="tag-chip">Panther Robotics</span>
-                    <span class="tag-chip">AAVE</span>
-                    <span class="tag-chip">CASHI</span>
+                    <p class="pp-eyebrow label pp-sub" data-i18n="activities_label">Activities</p>
+                    <ul class="pp-creds">
+                        <li class="pp-cred">
+                            <div>
+                                <div class="pp-cred-name body" data-i18n="amb_title">Research Ambassador</div>
+                                <div class="pp-cred-from small">Florida International University</div>
+                            </div>
+                            <div class="pp-cred-when meta" data-i18n="amb_when">Sep 2026 – Present</div>
+                            <div class="pp-cred-note small" data-i18n="amb_desc">I help FIU students discover and pursue undergraduate research across campus.</div>
+                        </li>
+                    </ul>
+                    <p class="clubs small"><span data-i18n="clubs_label">Clubs:</span> INIT · Google Developer Group · SHPE · IEEE · Code Crunch · Panther Robotics · AAVE · CASHI</p>
+                </div>
+
+                <div>
+                    <p class="pp-eyebrow label" data-i18n="certs_label">Certificates</p>
+                    <ul class="pp-creds">
+                        <li class="pp-cred">
+                            <div>
+                                <a class="pp-cred-name body" href="https://certificates.codepath.org/1b3de48f-2834-4218-ae28-1791a5874bb7.pdf" target="_blank" rel="noopener noreferrer">AI Open Source Capstone ↗</a>
+                                <div class="pp-cred-from small">CodePath</div>
+                            </div>
+                            <div class="pp-cred-when meta" data-i18n="date_aug_2026">Aug 2026</div>
+                        </li>
+                        <li class="pp-cred">
+                            <div>
+                                <a class="pp-cred-name body" href="https://verify.skilljar.com/c/asa2ot3frpqs" target="_blank" rel="noopener noreferrer">AI Fluency: Frameworks &amp; Foundations ↗</a>
+                                <div class="pp-cred-from small">Anthropic</div>
+                            </div>
+                            <div class="pp-cred-when meta" data-i18n="date_jul_2026">Jul 2026</div>
+                        </li>
+                        <li class="pp-cred">
+                            <div>
+                                <a class="pp-cred-name body" href="https://verify.skilljar.com/c/8xoggtm6smr5" target="_blank" rel="noopener noreferrer">Claude 101 ↗</a>
+                                <div class="pp-cred-from small">Anthropic</div>
+                            </div>
+                            <div class="pp-cred-when meta" data-i18n="date_jun_2026">Jun 2026</div>
+                        </li>
+                        <li class="pp-cred">
+                            <div>
+                                <a class="pp-cred-name body" href="https://certificates.codepath.org/5c2754f0-0d51-4d77-9e7d-0123ee502f33.pdf" target="_blank" rel="noopener noreferrer">Technical Interview Prep (TIP102) ↗</a>
+                                <div class="pp-cred-from small">CodePath</div>
+                            </div>
+                            <div class="pp-cred-when meta" data-i18n="date_apr_2026">Apr 2026</div>
+                        </li>
+                        <li class="pp-cred">
+                            <div>
+                                <a class="pp-cred-name body" href="https://www.hackerrank.com/certificates/5b2170a321f4" target="_blank" rel="noopener noreferrer">Python (Basic) ↗</a>
+                                <div class="pp-cred-from small">HackerRank</div>
+                            </div>
+                            <div class="pp-cred-when meta" data-i18n="date_apr_2026">Apr 2026</div>
+                        </li>
+                        <li class="pp-cred">
+                            <div>
+                                <a class="pp-cred-name body" href="https://platzi.com/p/paulpio/" target="_blank" rel="noopener noreferrer" data-i18n="platzi_title">20+ course certificates ↗</a>
+                                <div class="pp-cred-from small">Platzi</div>
+                            </div>
+                            <div class="pp-cred-when meta" data-i18n="platzi_topics">Web · Python · JS</div>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </section>
 
         <!-- Contact -->
-        <section id="contact" class="px-5 md:px-10 py-16">
-            <p class="section-label fade-in-up">&gt; <span data-i18n="section_contact_label">SEND_MESSAGE.EXE</span></p>
-            <div class="max-w-xl fade-in-up">
-                <p class="text-[18px] text-arcade-muted mb-8" data-i18n="contact_desc">
-                    I'm actively seeking Software Engineering, AI, and Forward Deployed Engineer internships. Let's talk about how I can ship with your team.
-                </p>
-                <form id="contact-form" action="https://formspree.io/f/mlgwpvrv" method="POST" class="space-y-4">
-                    <input type="text" name="name" required class="arcade-input" data-i18n="contact_name" placeholder="Your Name" />
-                    <input type="email" name="email" required class="arcade-input" data-i18n="contact_email" placeholder="Your Email" />
-                    <textarea name="message" rows="5" required class="arcade-input resize-none" data-i18n="contact_message" placeholder="Your Message"></textarea>
-                    <button type="submit"
-                        class="arcade-btn bg-arcade-pink text-white font-pixel text-[11px] px-6 py-4 w-full sm:w-auto"
-                        data-i18n="btn_send">▶ SEND MESSAGE</button>
-                </form>
-                <p id="form-status" class="mt-4 text-[16px]"></p>
-                <p class="mt-6 text-arcade-dim text-[16px]">
-                    <span data-i18n="contact_or_email">Or email me directly:</span>
-                    <a href="mailto:paulrpiotrowski@gmail.com" class="text-arcade-cyan hover:text-arcade-yellow">paulrpiotrowski@gmail.com</a>
-                </p>
-                <div class="flex flex-wrap gap-6 mt-8">
-                    <a href="https://github.com/PaulPio" target="_blank" rel="noopener noreferrer" class="text-arcade-muted hover:text-arcade-cyan text-[18px]">GITHUB</a>
-                    <a href="https://www.linkedin.com/in/paul-pio/" target="_blank" rel="noopener noreferrer" class="text-arcade-muted hover:text-arcade-cyan text-[18px]">LINKEDIN</a>
-                    <a href="https://devpost.com/paulrpiotrowski" target="_blank" rel="noopener noreferrer" class="text-arcade-muted hover:text-arcade-cyan text-[18px]">DEVPOST</a>
-                    <a href="https://app.joinhandshake.com/profiles/paulpio" target="_blank" rel="noopener noreferrer" class="text-arcade-muted hover:text-arcade-cyan text-[18px]">HANDSHAKE</a>
-                    <a href="/links" class="text-arcade-muted hover:text-arcade-cyan text-[18px]">ALL LINKS ▶</a>
+        <section class="pp-section" id="contact">
+            <div class="pp-two">
+                <div class="contact-text">
+                    <div>
+                        <p class="pp-eyebrow label" data-i18n="contact_eyebrow">Contact</p>
+                        <h2 class="title" data-i18n="contact_title">Let's talk</h2>
+                    </div>
+                    <p class="lead pp-muted" data-i18n="contact_intro">I'm looking for Software Engineering, AI/ML and Forward Deployed Engineer internships. Tell me what you're building.</p>
+                    <p class="small pp-muted"><span data-i18n="contact_or_email">Or email me directly:</span>
+                        <a class="pp-link" href="mailto:paulrpiotrowski@gmail.com">paulrpiotrowski@gmail.com</a></p>
+                    <div class="pp-links small">
+                        <a href="https://github.com/PaulPio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                        <a href="https://www.linkedin.com/in/paul-pio/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                        <a href="https://devpost.com/paulrpiotrowski" target="_blank" rel="noopener noreferrer">Devpost ↗</a>
+                        <a href="https://app.joinhandshake.com/profiles/paulpio" target="_blank" rel="noopener noreferrer">Handshake ↗</a>
+                        <a href="/links" data-i18n="all_links">All links ↗</a>
+                    </div>
                 </div>
+
+                <form id="contact-form" class="pp-form" action="https://formspree.io/f/mlgwpvrv" method="POST">
+                    <div class="pp-form-row">
+                        <div class="pp-field">
+                            <label class="small" for="cf-name" data-i18n="form_name">Name</label>
+                            <input class="pp-input body" id="cf-name" type="text" name="name" autocomplete="name" required data-i18n-placeholder="ph_name" placeholder="Your name">
+                        </div>
+                        <div class="pp-field">
+                            <label class="small" for="cf-email" data-i18n="form_email">Email</label>
+                            <input class="pp-input body" id="cf-email" type="email" name="email" autocomplete="email" required data-i18n-placeholder="ph_email" placeholder="you@company.com">
+                        </div>
+                    </div>
+                    <div class="pp-field">
+                        <label class="small" for="cf-message" data-i18n="form_message">Message</label>
+                        <textarea class="pp-input body" id="cf-message" name="message" rows="5" required data-i18n-placeholder="ph_message" placeholder="What are you working on?"></textarea>
+                    </div>
+                    <div class="pp-form-foot">
+                        <button class="pp-btn pp-btn-primary small" type="submit" data-i18n="form_send">Send message</button>
+                        <p id="form-status" class="pp-hint small" role="status" aria-live="polite"></p>
+                    </div>
+                </form>
             </div>
         </section>
+
+        <footer class="pp-footer small">
+            <span data-i18n="footer_text">© 2026 Paul Piotrowski · Insert coin to replay</span>
+            <span class="pp-links small">
+                <a href="https://github.com/PaulPio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://www.linkedin.com/in/paul-pio/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                <a href="/links" data-i18n="all_links">All links ↗</a>
+            </span>
+        </footer>
     </main>
 
-    <footer class="border-t-[3px] border-black px-5 md:px-10 py-6 text-arcade-dim text-[16px]">
-        <p class="m-0" data-i18n="footer_text">&copy; 2026 Paul Piotrowski. INSERT COIN TO REPLAY.</p>
-    </footer>
-
-    <button id="back-to-top"
-        class="fixed bottom-8 right-8 z-50 arcade-btn bg-arcade-panel2 text-arcade-cyan font-pixel text-[10px] px-3 py-3 opacity-0 pointer-events-none translate-y-4 transition-all"
-        aria-label="Back to top">▲</button>
-
-    <script>
-        document.getElementById('mobile-menu-btn').addEventListener('click', function () {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        });
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                document.getElementById('mobile-menu').classList.add('hidden');
-            });
-        });
-    </script>
     <script src="script.js"></script>
 </body>
 

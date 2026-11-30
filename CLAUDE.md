@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Static personal portfolio website for Paul Piotrowski, showcasing projects, education, experience, and skills. Built with vanilla HTML, JavaScript, and Tailwind CSS (CDN) - no build process required.
+Static personal portfolio website for Paul Piotrowski, showcasing projects, experience, education, and skills. Built with vanilla HTML, CSS and JavaScript — no build process, no framework, no Tailwind.
+
+The look is "Arcade Lite": a calm, readable layout (IBM Plex type, hairline dividers, one pink accent) in a dark theme by default, keeping three arcade touches — the PAUL_P pixel wordmark, the "High scores" table, and mono-capital tabs. It comes from the Paul Piotrowski design system (direction D).
 
 ## Development Workflow
 
@@ -12,10 +14,9 @@ This is a **static site** with no build tools or package managers.
 
 **To view/test changes:**
 ```bash
-# Simply open the HTML file in a browser
-open index.html  # macOS
-start index.html # Windows
+python -m http.server 8080   # then open http://localhost:8080/
 ```
+Opening `index.html` directly also works.
 
 **To deploy:**
 - The site is deployed on Vercel
@@ -24,101 +25,81 @@ start index.html # Windows
 ## Architecture
 
 ### File Structure
-- **index.html** - Main HTML structure, all sections, inline styles
-- **script.js** - All JavaScript (projects data, translations, event handlers, animations)
-- **profile pic.jpg** - Profile photo
+- **index.html** - Page structure and all static copy (with `data-i18n` keys)
+- **styles.css** - Design tokens (colours per theme, spacing, radii, fonts), type styles and every component style
+- **script.js** - Projects data, translations, rendering (high scores, tabs, project cards), theme, language, menu, contact form
+- **assets/thumbs/** - 16:9 project screenshots
 - **Paul_Piotrowski_Resume.pdf** - Downloadable resume
-- **links/index.html** - Link-in-bio page served at `/links` (self-contained, no Tailwind). Uses Paul's own LinkStack theme "Arcade" (https://github.com/PaulPio/LinkstackArcadeTheme, GPLv3): pixel starfield, CRT scanlines, neon buttons, score HUD, 8-bit click sound and a Konami-code turbo mode. Fonts are self-hosted in `links/fonts/` (OFL). To add a link, copy a `<div class="button-entrance">` line, give its `<a>` a unique `data-link` name and bump its `--delay`.
+- **links/index.html** - Link-in-bio page served at `/links` (self-contained, not touched by the main site's styles). Uses Paul's own LinkStack theme "Arcade" (https://github.com/PaulPio/LinkstackArcadeTheme, GPLv3): pixel starfield, CRT scanlines, neon buttons, score HUD, 8-bit click sound and a Konami-code turbo mode. Fonts are self-hosted in `links/fonts/` (OFL). To add a link, copy a `<div class="button-entrance">` line, give its `<a>` a unique `data-link` name and bump its `--delay`.
 
 ### Key Architectural Patterns
 
 **1. Multi-Language Support**
 - Three languages: English (en), Spanish (es), Portuguese (pt)
-- All translations stored in `translations` object in script.js
-- Projects have multilingual titles and descriptions
-- Use `data-i18n` attributes on HTML elements to enable translation
-- Current language tracked in `currentLang` variable
+- All UI strings live in the `translations` object in script.js; every key must exist in all three
+- `data-i18n` sets text, `data-i18n-placeholder` sets placeholders, `data-i18n-aria` sets `aria-label`
+- Project text (title, summary, description, award, prize, event) is `{ en, es, pt }` inside each project
+- The chosen language is stored in `localStorage.lang` and sets `<html lang>`
 
-**2. Dynamic Project Rendering**
-- Projects array in script.js contains all project data
-- Projects categorized as: `featured`, `personal`, `school`
-- Filter by category using `currentCategory` variable
-- Projects render into `#projects-container` dynamically
-- Each project has localized title, description, tags, and links
+**2. Projects, split by category**
+- `projects` array in script.js; `CATEGORIES` sets the tab order: `hackathon`, `personal`, `community` (open source & clubs), `class`
+- Tabs render into `#project-tabs` with counts; cards render into `#projects-container`
+- Projects with an `award` also appear in the "High scores" table (`#scores-body`)
+- Within a category: placed projects first, then newest
 
-**3. GitHub Activity Integration**
-- Uses external API services for GitHub stats (not part of this codebase):
-  - `ghchart.rshah.org` - Contribution calendar
-  - `github-readme-stats.vercel.app` - Stats cards and language stats
-  - `streak-stats.demolab.com` - Contribution streak
-- Color scheme: Green (`#16a34a` light, `#22c55e` dark) to match GitHub style
-- All images have dark/light mode variants
-- Error handling: broken images auto-hide via inline `onerror` handlers
-
-**4. Theme System**
-- Dark mode via Tailwind's `dark:` class modifier
-- Theme persisted in `localStorage.theme`
-- Respects system preference on first visit
-- Toggle button triggers class change on `<html>` element
+**3. Theme System**
+- Dark is the default; light is the alternate. Tokens for both are at the top of styles.css (`:root, [data-theme="dark"]` and `[data-theme="light"]`)
+- An inline script in `<head>` applies `localStorage.theme` before first paint
+- Every `[data-theme-toggle]` button switches theme and shows the theme it switches to
 
 ## Common Modifications
 
 ### Adding a New Project
-1. Add project object to `projects` array in script.js
-2. Include all required fields: id, title (EN/ES/PT), description (EN/ES/PT), category, tags, links
-3. Thumbnail: set `image` to a 16:9 screenshot in `assets/thumbs/`, or omit it to get a pixel title card (optional `accent`: `yellow` | `cyan` | `pink` | `green`). See Thumbnails in AGENTS.md
-4. Set `featured: true` if it should appear in Featured Projects filter
-5. Projects auto-render on page load
-
-### Updating GitHub Stats Colors
-All GitHub stat images use URL parameters for colors. To change colors:
-- Find the `<!-- GitHub Stats -->` section in index.html
-- Update color hex codes in image URLs (remove `#` prefix)
-- Maintain separate colors for light/dark modes
+1. Add an object to `projects` in script.js, in its category's block
+2. Fields: `id`, `category`, `year`, `title`, `summary` (one sentence, ≤ ~120 chars, en/es/pt), `description` (long version, en/es/pt), `tags` (first three show), `links` (`{ kind: "demo" | "code" | "devpost" | "pr" | "repo", url }`)
+3. Optional: `event` (where it was built), `award` + `prize` (shows the yellow badge and a High scores row), `image` (16:9 screenshot in `assets/thumbs/`; omit it for the dot-grid blank state). See Thumbnails in AGENTS.md
+4. No emoji in copy — the award goes in `award`, not "🏆" in the text
 
 ### Adding Translations
-1. Add new key to all three language objects in `translations` (en, es, pt)
-2. Add `data-i18n="your_key"` attribute to HTML element
-3. Translation applies automatically on language change
+1. Add the key to all three language objects in `translations` (en, es, pt)
+2. Add `data-i18n="your_key"` (or `-placeholder` / `-aria`) to the element
+3. Applied on load and on every language change
 
 ### Contact Form
-- Uses Formspree (action URL in index.html form element)
-- Form submission handled in `initContactForm()` function
-- To change form endpoint, update the `action` attribute on `#contact-form`
+- Uses Formspree (action URL on `#contact-form` in index.html)
+- Submission and the translated status messages are handled in `initContactForm()`
 
 ## Important Implementation Notes
 
-**Tailwind CSS**
-- Loaded via CDN (no build step)
-- Custom config inline in `<script>` tag in `<head>`
-- Uses dark mode class strategy
+**Styles**
+- Use the tokens (`var(--accent)`, `var(--space-6)`, …) — never raw hex values in components
+- Text styles are classes: `.display .title .heading .lead .body .small .label .meta .wordmark`; put one beside a `pp-` layout class
+- `accent` is the only action colour; `marker` (yellow) is for award badges only
+- Fonts: IBM Plex Sans and Plex Mono, Press Start 2P for the wordmark only (Google Fonts)
 
 **Third-Party Services**
-- Vercel Web Analytics script included on `/` and `/links` for page views. It only records data once Web Analytics is enabled in the Vercel dashboard (project `personal-website` → Analytics). `/links` also sends `link_click` custom events, which Vercel only stores on the Pro plan
+- Vercel Web Analytics script included on `/` and `/links` for page views. It only records data once Web Analytics is enabled in the Vercel dashboard (project `personal-website` → Analytics). `/links` also sends `link_click` custom events, which Vercel only stores on the Pro plan. Locally the script 404s; that is expected
 - Formspree for contact form submissions
-- Multiple GitHub stats services (can be rate-limited)
 
 **Image Handling**
-- All images should have explicit error handlers
-- GitHub stats images must have light/dark variants
-- Use `loading="lazy"` for below-fold images only (not critical images)
+- Thumbnails fall back to the blank state if they fail to load (`thumbFallback`)
+- Thumbnails use `loading="lazy"`
 
 **Responsive Design**
-- Mobile-first approach with Tailwind breakpoints
-- Mobile menu toggle functionality in inline script
-- All sections should work on mobile (320px) through desktop (2560px+)
+- Breakpoints: 1023px (cards 3 → 2 columns), 860px (nav moves into the menu), 639px (one column, smaller headline, high scores stack)
+- Must work from 320px to 2560px+ without horizontal scroll
 
 ## Color Scheme
 
-**Light Mode:**
-- Primary: Blue #2563eb (blue-600)
-- Accent: Green #16a34a (green-600) for GitHub elements
-- Background: #f8fafc (slate-50)
+Defined as tokens in styles.css:
 
-**Dark Mode:**
-- Primary: Blue #60a5fa (blue-400)
-- Accent: Green #22c55e (green-500) for GitHub elements
-- Background: #1f2937 (gray-800)
+| Token | Dark (default) | Light |
+| --- | --- | --- |
+| `paper` (background) | #0c0c12 | #fafaf8 |
+| `ink` (text) | #ececf2 | #15151a |
+| `ink-muted` | #a2a2b4 | #5a5a66 |
+| `accent` (links, active, primary button) | #ff5c9d | #c2185b |
+| `marker` (award badge) | #ffe600 | #ffe600 |
 
 ## Git Workflow
 
@@ -128,6 +109,6 @@ All GitHub stat images use URL parameters for colors. To change colors:
 - Vercel auto-deploys from master
 
 **Making changes:**
-- Test locally by opening index.html
+- Test locally (see above)
 - Commit with descriptive messages
 - Push to trigger deployment
