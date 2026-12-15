@@ -182,6 +182,33 @@ const projects = [
         ]
     },
     {
+        id: "finance-flow",
+        category: "hackathon",
+        year: "2026",
+        event: "SwampHacks",
+        image: "assets/thumbs/finance-flow.png",
+        title: {
+            en: "FinanceFlow",
+            es: "FinanceFlow",
+            pt: "FinanceFlow"
+        },
+        summary: {
+            en: "Personal finance dashboard with an AI advisor chatbot and interactive charts.",
+            es: "Panel de finanzas personales con un chatbot asesor de IA y gráficos interactivos.",
+            pt: "Painel de finanças pessoais com um chatbot consultor de IA e gráficos interativos."
+        },
+        description: {
+            en: "Full-stack personal finance dashboard with AI advisor chatbot, interactive charts, and secure authentication.",
+            es: "Panel de finanzas personales full-stack con chatbot asesor de IA, gráficos interactivos y autenticación segura.",
+            pt: "Painel financeiro pessoal full-stack com chatbot consultor de IA, gráficos interativos e autenticação segura."
+        },
+        tags: ["React", "Node", "MongoDB", "Gemini AI"],
+        links: [
+            { kind: "demo", url: "https://finance-flow-lac.vercel.app" },
+            { kind: "code", url: "https://github.com/PaulPio/financeFlow" }
+        ]
+    },
+    {
         id: "senior-helper",
         category: "hackathon",
         year: "2025",
@@ -210,6 +237,33 @@ const projects = [
         links: [
             { kind: "demo", url: "https://seniorhelper.netlify.app/" },
             { kind: "code", url: "https://github.com/PaulPio/SeniorHelper" }
+        ]
+    },
+    {
+        id: "gradtrack",
+        category: "hackathon",
+        year: "2025",
+        event: "SharkByte",
+        image: "assets/thumbs/gradtrack.png",
+        title: {
+            en: "GradTrack AI Agent",
+            es: "Agente de IA GradTrack",
+            pt: "Agente de IA GradTrack"
+        },
+        summary: {
+            en: "Plan and visualize academic pathways and transfer options from real course and university data.",
+            es: "Planifica y visualiza rutas académicas y opciones de transferencia con datos reales de cursos y universidades.",
+            pt: "Planeje e visualize caminhos acadêmicos e opções de transferência com dados reais de cursos e universidades."
+        },
+        description: {
+            en: "AI-powered web app to help students explore, plan, and visualize academic pathways and transfer options using real course and university data.",
+            es: "Aplicación web impulsada por IA para ayudar a los estudiantes a explorar, planificar y visualizar rutas académicas y opciones de transferencia.",
+            pt: "Aplicação web baseada em IA para ajudar estudantes a explorar, planejar e visualizar caminhos acadêmicos e opções de transferência."
+        },
+        tags: ["TypeScript", "React", "Gemini API", "Tailwind CSS"],
+        links: [
+            { kind: "demo", url: "https://mdcgradtrack.netlify.app/" },
+            { kind: "code", url: "https://github.com/PaulPio/GradTrack/tree/AIAgent" }
         ]
     },
     {
@@ -287,58 +341,6 @@ const projects = [
         tags: ["ESP32", "Raspberry Pi", "DHT11", "Flask", "SQLite"],
         links: [
             { kind: "code", url: "https://github.com/PaulPio/IOT" }
-        ]
-    },
-    {
-        id: "finance-flow",
-        category: "personal",
-        year: "2026",
-        image: "assets/thumbs/finance-flow.png",
-        title: {
-            en: "FinanceFlow",
-            es: "FinanceFlow",
-            pt: "FinanceFlow"
-        },
-        summary: {
-            en: "Personal finance dashboard with an AI advisor chatbot and interactive charts.",
-            es: "Panel de finanzas personales con un chatbot asesor de IA y gráficos interactivos.",
-            pt: "Painel de finanças pessoais com um chatbot consultor de IA e gráficos interativos."
-        },
-        description: {
-            en: "Full-stack personal finance dashboard with AI advisor chatbot, interactive charts, and secure authentication.",
-            es: "Panel de finanzas personales full-stack con chatbot asesor de IA, gráficos interactivos y autenticación segura.",
-            pt: "Painel financeiro pessoal full-stack com chatbot consultor de IA, gráficos interativos e autenticação segura."
-        },
-        tags: ["React", "Node", "MongoDB", "Gemini AI"],
-        links: [
-            { kind: "demo", url: "https://finance-flow-lac.vercel.app" },
-            { kind: "code", url: "https://github.com/PaulPio/financeFlow" }
-        ]
-    },
-    {
-        id: "gradtrack",
-        category: "personal",
-        year: "2025",
-        image: "assets/thumbs/gradtrack.png",
-        title: {
-            en: "GradTrack AI Agent",
-            es: "Agente de IA GradTrack",
-            pt: "Agente de IA GradTrack"
-        },
-        summary: {
-            en: "Plan and visualize academic pathways and transfer options from real course and university data.",
-            es: "Planifica y visualiza rutas académicas y opciones de transferencia con datos reales de cursos y universidades.",
-            pt: "Planeje e visualize caminhos acadêmicos e opções de transferência com dados reais de cursos e universidades."
-        },
-        description: {
-            en: "AI-powered web app to help students explore, plan, and visualize academic pathways and transfer options using real course and university data.",
-            es: "Aplicación web impulsada por IA para ayudar a los estudiantes a explorar, planificar y visualizar rutas académicas y opciones de transferencia.",
-            pt: "Aplicação web baseada em IA para ajudar estudantes a explorar, planejar e visualizar caminhos acadêmicos e opções de transferência."
-        },
-        tags: ["TypeScript", "React", "Gemini API", "Tailwind CSS"],
-        links: [
-            { kind: "demo", url: "https://mdcgradtrack.netlify.app/" },
-            { kind: "code", url: "https://github.com/PaulPio/GradTrack/tree/AIAgent" }
         ]
     },
     {
