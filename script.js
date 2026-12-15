@@ -88,6 +88,37 @@ const projects = [
         ]
     },
     {
+        id: "alfred",
+        category: "hackathon",
+        year: "2026",
+        event: "MelHack",
+        award: {
+            en: "3rd place",
+            es: "3.er lugar",
+            pt: "3º lugar"
+        },
+        image: "assets/thumbs/alfred.jpg",
+        title: {
+            en: "Alfred",
+            es: "Alfred",
+            pt: "Alfred"
+        },
+        summary: {
+            en: "Voice assistant on an ESP32 speaker and LCD: a Gemini agent that reads your notes, email and Notion and answers aloud.",
+            es: "Asistente de voz en un parlante ESP32 con LCD: un agente con Gemini que lee tus notas, correo y Notion y responde en voz alta.",
+            pt: "Assistente de voz em um alto-falante ESP32 com LCD: um agente com Gemini que lê suas notas, e-mail e Notion e responde em voz alta."
+        },
+        description: {
+            en: "3rd place at MelHack 2026, built with Mel, the agentic terminal. Say \"Alfred\" and ask: a Python hub transcribes the request, a Gemini agent calls tools for notes, a daily brief, email, Notion and web search, and confirms before it sends anything. The answer plays through an ESP32 speaker while an Arduino UNO Q LCD shows a headline, and a browser dashboard shows every step.",
+            es: "3.er lugar en MelHack 2026, hecho con Mel, la terminal agéntica. Di \"Alfred\" y pregunta: un hub en Python transcribe la petición, un agente con Gemini usa herramientas de notas, resumen diario, correo, Notion y búsqueda web, y confirma antes de enviar algo. La respuesta suena en un parlante ESP32 mientras un LCD en un Arduino UNO Q muestra un titular, y un dashboard web muestra cada paso.",
+            pt: "3º lugar no MelHack 2026, feito com o Mel, o terminal agêntico. Diga \"Alfred\" e pergunte: um hub em Python transcreve o pedido, um agente com Gemini usa ferramentas de notas, resumo diário, e-mail, Notion e busca na web, e confirma antes de enviar algo. A resposta toca em um alto-falante ESP32 enquanto um LCD em um Arduino UNO Q mostra um título, e um dashboard no navegador mostra cada etapa."
+        },
+        tags: ["Python", "Gemini", "ESP32", "Arduino UNO Q", "WebSockets"],
+        links: [
+            { kind: "code", url: "https://github.com/PaulPio/MelHack2026" }
+        ]
+    },
+    {
         id: "sortarm",
         category: "hackathon",
         year: "2026",
@@ -121,6 +152,33 @@ const projects = [
         links: [
             { kind: "devpost", url: "https://devpost.com/software/sortarm" },
             { kind: "code", url: "https://github.com/abhiwasabi/SortArm" }
+        ]
+    },
+    {
+        id: "crew-context-monitor",
+        category: "hackathon",
+        year: "2026",
+        event: "NASA Space Apps",
+        image: "assets/thumbs/crew-context-monitor.jpg",
+        title: {
+            en: "Crew Context Monitor",
+            es: "Crew Context Monitor",
+            pt: "Crew Context Monitor"
+        },
+        summary: {
+            en: "Decision-support dashboard for space crews: wearable and cabin sensors, a mission scenario simulator and a live flight deck.",
+            es: "Dashboard de apoyo a decisiones para tripulaciones espaciales: sensores de cabina y wearables, simulador de escenarios y cabina de mando en vivo.",
+            pt: "Dashboard de apoio à decisão para tripulações espaciais: sensores de cabine e wearables, simulador de cenários e painel de voo ao vivo."
+        },
+        description: {
+            en: "Built for the NASA Space Apps Challenge 2026. A decision-support prototype, not a medical device, that watches crew health and cabin conditions: an ESP32 wearable and cabin nodes publish over MQTT through a Raspberry Pi gateway, a simulator replays mission scenarios such as a CO2 scrubber failure or a solar particle event, and a React flight-deck dashboard (also an Electron desktop app) compares each reading with the crew member's own baseline.",
+            es: "Hecho para el NASA Space Apps Challenge 2026. Un prototipo de apoyo a decisiones, no un dispositivo médico, que vigila la salud de la tripulación y la cabina: un wearable ESP32 y nodos de cabina publican por MQTT a través de un gateway Raspberry Pi, un simulador reproduce escenarios como una falla del depurador de CO2 o un evento de partículas solares, y un dashboard React (también app de escritorio con Electron) compara cada lectura con la línea base de cada tripulante.",
+            pt: "Feito para o NASA Space Apps Challenge 2026. Um protótipo de apoio à decisão, não um dispositivo médico, que monitora a saúde da tripulação e a cabine: um wearable ESP32 e nós de cabine publicam via MQTT por um gateway Raspberry Pi, um simulador reproduz cenários como uma falha do purificador de CO2 ou um evento de partículas solares, e um dashboard React (também app desktop com Electron) compara cada leitura com a linha de base de cada tripulante."
+        },
+        tags: ["Python", "React", "MQTT", "ESP32", "Electron", "TypeScript"],
+        links: [
+            { kind: "demo", url: "https://interestellar-panthers-2026.vercel.app" },
+            { kind: "code", url: "https://github.com/PaulPio/InterestellarPanthers2026" }
         ]
     },
     {
@@ -209,37 +267,6 @@ const projects = [
         ]
     },
     {
-        id: "senior-helper",
-        category: "hackathon",
-        year: "2025",
-        event: {
-            en: "36-hour hackathon",
-            es: "Hackathon de 36 horas",
-            pt: "Hackathon de 36 horas"
-        },
-        image: "assets/thumbs/senior-helper.png",
-        title: {
-            en: "Senior Helper",
-            es: "Senior Helper",
-            pt: "Senior Helper"
-        },
-        summary: {
-            en: "Led a team of 3 to build a conversational AI agent for seniors, with emergency alerts, in 36 hours.",
-            es: "Lideré un equipo de 3 para crear en 36 horas un agente de IA conversacional para personas mayores, con alertas de emergencia.",
-            pt: "Liderei uma equipe de 3 para criar em 36 horas um agente de IA conversacional para idosos, com alertas de emergência."
-        },
-        description: {
-            en: "Led a 3-person team in a 36-hour hackathon to build a full-stack conversational AI agent for seniors, featuring emergency alerts and live data.",
-            es: "Dirigió un equipo de 3 personas en un hackathon de 36 horas para construir un agente de IA conversacional full-stack para personas mayores.",
-            pt: "Liderou uma equipe de 3 pessoas em um hackathon de 36 horas para construir um agente de IA conversacional full-stack para idosos."
-        },
-        tags: ["Python", "Gemini", "Flask", "JavaScript"],
-        links: [
-            { kind: "demo", url: "https://seniorhelper.netlify.app/" },
-            { kind: "code", url: "https://github.com/PaulPio/SeniorHelper" }
-        ]
-    },
-    {
         id: "gradtrack",
         category: "hackathon",
         year: "2025",
@@ -264,6 +291,33 @@ const projects = [
         links: [
             { kind: "demo", url: "https://mdcgradtrack.netlify.app/" },
             { kind: "code", url: "https://github.com/PaulPio/GradTrack/tree/AIAgent" }
+        ]
+    },
+    {
+        id: "senior-helper",
+        category: "hackathon",
+        year: "2025",
+        event: "ShellHacks",
+        image: "assets/thumbs/senior-helper.png",
+        title: {
+            en: "Senior Helper",
+            es: "Senior Helper",
+            pt: "Senior Helper"
+        },
+        summary: {
+            en: "Led a team of 3 to build a conversational AI agent for seniors, with emergency alerts, in 36 hours.",
+            es: "Lideré un equipo de 3 para crear en 36 horas un agente de IA conversacional para personas mayores, con alertas de emergencia.",
+            pt: "Liderei uma equipe de 3 para criar em 36 horas um agente de IA conversacional para idosos, com alertas de emergência."
+        },
+        description: {
+            en: "Led a 3-person team in a 36-hour hackathon to build a full-stack conversational AI agent for seniors, featuring emergency alerts and live data.",
+            es: "Dirigió un equipo de 3 personas en un hackathon de 36 horas para construir un agente de IA conversacional full-stack para personas mayores.",
+            pt: "Liderou uma equipe de 3 pessoas em um hackathon de 36 horas para construir um agente de IA conversacional full-stack para idosos."
+        },
+        tags: ["Python", "Gemini", "Flask", "JavaScript"],
+        links: [
+            { kind: "demo", url: "https://seniorhelper.netlify.app/" },
+            { kind: "code", url: "https://github.com/PaulPio/SeniorHelper" }
         ]
     },
     {
@@ -341,6 +395,32 @@ const projects = [
         tags: ["ESP32", "Raspberry Pi", "DHT11", "Flask", "SQLite"],
         links: [
             { kind: "code", url: "https://github.com/PaulPio/IOT" }
+        ]
+    },
+    {
+        id: "vibe-editing",
+        category: "community",
+        year: "2026",
+        event: "INIT FIU Build",
+        title: {
+            en: "Vibe Editing Agent",
+            es: "Vibe Editing Agent",
+            pt: "Vibe Editing Agent"
+        },
+        summary: {
+            en: "Edit video by typing what you want. I built word-timed transcription and speech edits, and benchmarked the planner LLMs.",
+            es: "Edita video escribiendo lo que quieres. Construí la transcripción con tiempos por palabra y las ediciones por voz, y evalué los LLM planificadores.",
+            pt: "Edite vídeo digitando o que você quer. Construí a transcrição com tempos por palavra e as edições por fala, e avaliei os LLMs planejadores."
+        },
+        description: {
+            en: "INIT FIU Build, Fall 2026: a team app where you edit a video by typing requests like \"blur this person\" or \"cut the part where he talks about the weather\". An agent turns each request into calls to a fixed toolbox and writes an undoable edit timeline that a deterministic renderer applies. My merged PRs: word-timestamp transcription with faster-whisper (cached per video, with an API route and a Transcript panel), a find_speech tool so \"mute where he says X\" becomes a mute plan, and the planner-LLM research and benchmark, which scored 8 of 11 local and hosted models against safety and accuracy gates and recommended no hosted model, with Gemma 4 E4B as the local fallback.",
+            es: "INIT FIU Build, otoño 2026: una app de equipo donde editas un video escribiendo pedidos como \"difumina a esta persona\" o \"corta la parte donde habla del clima\". Un agente convierte cada pedido en llamadas a un conjunto fijo de herramientas y escribe una línea de tiempo de edición que se puede deshacer, aplicada por un renderizador determinista. Mis PRs aprobados: transcripción con tiempos por palabra usando faster-whisper (en caché por video, con una ruta de API y un panel de transcripción), una herramienta find_speech para que \"silencia donde dice X\" se convierta en un plan de silencio, y la investigación y benchmark del LLM planificador, que evaluó 8 de 11 modelos locales y en la nube con criterios de seguridad y precisión y recomendó no usar un modelo en la nube, con Gemma 4 E4B como alternativa local.",
+            pt: "INIT FIU Build, outono de 2026: um app de equipe onde você edita um vídeo digitando pedidos como \"desfoque esta pessoa\" ou \"corte a parte em que ele fala do tempo\". Um agente transforma cada pedido em chamadas a um conjunto fixo de ferramentas e escreve uma linha do tempo de edição reversível, aplicada por um renderizador determinístico. Meus PRs aprovados: transcrição com tempos por palavra usando faster-whisper (em cache por vídeo, com uma rota de API e um painel de transcrição), uma ferramenta find_speech para que \"silencie onde ele diz X\" vire um plano de silêncio, e a pesquisa e o benchmark do LLM planejador, que avaliou 8 de 11 modelos locais e na nuvem com critérios de segurança e precisão e recomendou nenhum modelo na nuvem, com o Gemma 4 E4B como alternativa local."
+        },
+        tags: ["Python", "faster-whisper", "LLM evals", "FastAPI", "React"],
+        links: [
+            { kind: "repo", url: "https://github.com/AlexWS12/build2026fall" },
+            { kind: "pr", url: "https://github.com/AlexWS12/build2026fall/pull/26" }
         ]
     },
     {
@@ -570,7 +650,7 @@ const translations = {
         about_eyebrow: "About",
         about_title: "Background and skills",
         about_1: "I'm an AI engineer in Miami and a CS student at FIU (GPA 3.76, B.S. expected Apr 2028), after finishing my A.A. at Miami Dade College with a 4.00. I build production systems that combine full-stack software with LLMs, computer vision, and IoT.",
-        about_2: "Recent wins: 1st place at 305 SummerCodex (ResumeFit), 2nd place at ShellHacks 2026 (UtiliTies), and MLH Best Use of Tiger Data at SharkByte 2026 (SortArm).",
+        about_2: "Recent wins: 1st place at 305 SummerCodex (ResumeFit), 2nd place at ShellHacks 2026 (UtiliTies), 3rd place at MelHack 2026 (Alfred), and MLH Best Use of Tiger Data at SharkByte 2026 (SortArm).",
         skills_lang_label: "Languages",
         skills_ai_label: "AI",
         skills_ai: "Gemini · Claude · Gemma · Mistral AI · Hermes · local LLMs · agents · computer vision",
@@ -686,7 +766,7 @@ const translations = {
         about_eyebrow: "Sobre mí",
         about_title: "Perfil y habilidades",
         about_1: "Soy ingeniero de IA en Miami y estudiante de CS en FIU (GPA 3.76, B.S. esperado abr 2028), tras terminar mi A.A. en Miami Dade College con 4.00. Construyo sistemas en producción que combinan full-stack con LLMs, visión por computadora e IoT.",
-        about_2: "Logros recientes: 1.er lugar en 305 SummerCodex (ResumeFit), 2.º lugar en ShellHacks 2026 (UtiliTies) y MLH Best Use of Tiger Data en SharkByte 2026 (SortArm).",
+        about_2: "Logros recientes: 1.er lugar en 305 SummerCodex (ResumeFit), 2.º lugar en ShellHacks 2026 (UtiliTies), 3.er lugar en MelHack 2026 (Alfred) y MLH Best Use of Tiger Data en SharkByte 2026 (SortArm).",
         skills_lang_label: "Lenguajes",
         skills_ai_label: "IA",
         skills_ai: "Gemini · Claude · Gemma · Mistral AI · Hermes · LLMs locales · agentes · visión por computadora",
@@ -802,7 +882,7 @@ const translations = {
         about_eyebrow: "Sobre",
         about_title: "Perfil e habilidades",
         about_1: "Sou engenheiro de IA em Miami e aluno de CS na FIU (GPA 3.76, B.S. previsto abr 2028), após concluir meu A.A. no Miami Dade College com 4.00. Construo sistemas em produção que combinam full-stack com LLMs, visão computacional e IoT.",
-        about_2: "Conquistas recentes: 1º lugar no 305 SummerCodex (ResumeFit), 2º lugar no ShellHacks 2026 (UtiliTies) e MLH Best Use of Tiger Data no SharkByte 2026 (SortArm).",
+        about_2: "Conquistas recentes: 1º lugar no 305 SummerCodex (ResumeFit), 2º lugar no ShellHacks 2026 (UtiliTies), 3º lugar no MelHack 2026 (Alfred) e MLH Best Use of Tiger Data no SharkByte 2026 (SortArm).",
         skills_lang_label: "Linguagens",
         skills_ai_label: "IA",
         skills_ai: "Gemini · Claude · Gemma · Mistral AI · Hermes · LLMs locais · agentes · visão computacional",
