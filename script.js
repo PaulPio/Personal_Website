@@ -1045,14 +1045,18 @@ function initTabs() {
         if (!next) return;
         e.preventDefault();
         selectCategory(next.dataset.category);
-        document.getElementById(`tab-${next.dataset.category}`)?.focus();
     });
 }
 
+// renderTabs() replaces the buttons, so a tab that had focus (keyboard or click)
+// hands it to the newly selected tab; otherwise focus would fall back to <body>.
 function selectCategory(category) {
+    const list = document.getElementById('project-tabs');
+    const hadFocus = !!list && list.contains(document.activeElement);
     currentCategory = category;
     renderTabs();
     renderProjects();
+    if (hadFocus) document.getElementById(`tab-${category}`)?.focus();
 }
 
 // ---------- Project cards ----------
