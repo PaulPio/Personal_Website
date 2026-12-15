@@ -133,6 +133,7 @@ const projects = [
             es: "Best Use of Tiger Data",
             pt: "Best Use of Tiger Data"
         },
+        image: "assets/thumbs/sortarm.jpg",
         title: {
             en: "SortArm",
             es: "SortArm",
